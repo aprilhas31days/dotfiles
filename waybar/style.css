@@ -1,0 +1,116 @@
+/* ╔══════════════════════════════════════════════════════╗
+   ║         waybar/style.css — oshi no ko rice           ║
+   ╚══════════════════════════════════════════════════════╝ */
+
+* {
+  font-family: "JetBrainsMono Nerd Font", monospace;
+  font-size:   12px;
+  font-weight: 400;
+  border:       none;
+  border-radius: 0;
+  min-height:    0;
+}
+
+/* ── Main bar ─────────────────────────────────────────── */
+window#waybar {
+  background:    rgba(10, 6, 16, 0.72);
+  border:        1px solid rgba(196, 104, 124, 0.18);
+  border-radius: 14px;
+  color:         rgba(221, 208, 232, 0.85);
+}
+
+/* ── Workspaces ───────────────────────────────────────── */
+#workspaces {
+  background: transparent;
+  padding:    0 4px;
+}
+
+#workspaces button {
+  background:    transparent;
+  color:         rgba(155, 107, 138, 0.65);
+  border:        1px solid transparent;
+  border-radius: 7px;
+  padding:       2px 8px;
+  margin:        4px 2px;
+  min-width:     22px;
+  transition:    all 0.2s ease;
+}
+
+#workspaces button:hover {
+  background:   rgba(196, 104, 124, 0.08);
+  color:        rgba(221, 208, 232, 0.85);
+  border-color: rgba(196, 104, 124, 0.18);
+}
+
+#workspaces button.active {
+  background:   rgba(196, 104, 124, 0.14);
+  color:        #c4687c;
+  border-color: rgba(196, 104, 124, 0.55);
+  font-weight:  600;
+}
+
+#workspaces button.urgent {
+  background:   rgba(196, 104, 124, 0.22);
+  color:        #c4687c;
+  border-color: #c4687c;
+}
+
+/* ── Clock ────────────────────────────────────────────── */
+#clock {
+  color:       #ede5f5;
+  font-weight: 500;
+  padding:     0 12px;
+  letter-spacing: 0.3px;
+}
+
+/* ── Tooltip ──────────────────────────────────────────── */
+tooltip {
+  background:    rgba(10, 6, 16, 0.92);
+  border:        1px solid rgba(196, 104, 124, 0.18);
+  border-radius: 10px;
+  color:         rgba(221, 208, 232, 0.85);
+  padding:       6px 10px;
+}
+
+/* ── Right modules ────────────────────────────────────── */
+#network,
+#pulseaudio,
+#battery,
+#tray,
+#cpu,
+#memory {
+  color:         rgba(155, 107, 138, 0.65);
+  padding:       0 10px;
+  margin:        4px 0;
+  border-radius: 7px;
+  transition:    all 0.2s ease;
+}
+
+#network:hover,
+#pulseaudio:hover,
+#battery:hover,
+#cpu:hover,
+#memory:hover {
+  background: rgba(196, 104, 124, 0.08);
+  color:      #ede5f5;
+}
+
+/* ── Status states ────────────────────────────────────── */
+#network.disconnected {
+  color: rgba(196, 104, 124, 0.5);
+}
+
+#battery.warning  { color: #c4a46a; }
+#battery.critical { color: #c4687c;  }
+#battery.charging { color: #7a9e7e; }
+
+
+/* ── Tray ─────────────────────────────────────────────── */
+#tray { padding: 0 8px; }
+
+#tray > .passive        { -gtk-icon-effect: dim; }
+#tray > .needs-attention {
+  -gtk-icon-effect: highlight;
+  background:    rgba(196, 104, 124, 0.12);
+  border-radius: 6px;
+}

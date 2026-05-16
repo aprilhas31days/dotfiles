@@ -1,0 +1,18 @@
+@theme "~/.config/rofi/theme.rasi"
+
+configuration {
+  modi:                        "drun,run,filebrowser";
+  show-icons:                  true;
+  icon-theme:                  "Papirus-Dark";
+  drun-display-format:         "{name}";
+  display-drun:                "Apps";
+  display-run:                 "Run";
+  display-filebrowser:         "Files";
+  font:                        "JetBrainsMono Nerd Font 13";
+  terminal:                    "kitty";
+  ssh-client:                  "ssh";
+  timeout {
+    action:                    "kb-cancel";
+    delay:                     0;
+  }
+}

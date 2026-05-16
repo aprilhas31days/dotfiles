@@ -1,0 +1,79 @@
+# ╔══════════════════════════════════════════╗
+# ║     starship.toml — black × rose        ║
+# ╚══════════════════════════════════════════╝
+
+format = """
+$directory\
+$git_branch\
+$git_status\
+$cmd_duration\
+$line_break\
+$character"""
+
+add_newline = false
+
+[character]
+success_symbol = "[❯](bold #e88ea0)"
+error_symbol = "[❯](bold #ff6b6b)"
+vimcmd_symbol = "[❮](bold #89d185)"
+
+[directory]
+style = "bold #7aaacf"
+truncation_length = 3
+truncate_to_repo = true
+read_only = " 󰌾"
+read_only_style = "#e88ea0"
+
+[git_branch]
+symbol = " "
+style = "bold #b48ead"
+format = "[$symbol$branch]($style) "
+
+[git_status]
+style = "#e88ea0"
+format = '([$all_status$ahead_behind]($style) )'
+conflicted = "="
+ahead = "⇡${count}"
+behind = "⇣${count}"
+diverged = "⇕⇡${ahead_count}⇣${behind_count}"
+untracked = "?${count}"
+stashed = "󰏗 "
+modified = "!${count}"
+staged = "+${count}"
+renamed = "»${count}"
+deleted = "✘${count}"
+
+[cmd_duration]
+min_time = 2000
+format = "[ $duration]($style) "
+style = "italic #444444"
+
+[nodejs]
+symbol = " "
+style = "#89d185"
+
+[python]
+symbol = " "
+style = "#89d185"
+
+[rust]
+symbol = " "
+style = "#d4a76a"
+
+[java]
+symbol = " "
+style = "#d4a76a"
+
+[docker_context]
+symbol = " "
+style = "#7aaacf"
+
+[package]
+symbol = "󰏗 "
+style = "#b48ead"
+
+[memory_usage]
+disabled = true
+
+[time]
+disabled = true

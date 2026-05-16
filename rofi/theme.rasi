@@ -1,0 +1,116 @@
+/* ╔══════════════════════════════════════════════════════╗
+   ║       rofi/theme.rasi — oshi no ko rice              ║
+   ║       rofi-wayland 2.0.0 compatible                  ║
+   ╚══════════════════════════════════════════════════════╝ */
+
+* {
+    background-color: transparent;
+    text-color:       #ddd0e8;
+    font:             "JetBrainsMono Nerd Font 12";
+}
+
+window {
+    background-color: #0a0610ee;
+    border:           1px;
+    border-color:     #c4687c;
+    border-radius:    14px;
+    width:            480px;
+    padding:          16px;
+}
+
+mainbox {
+    background-color: transparent;
+    spacing:          10px;
+    children:         [ inputbar, listview ];
+}
+
+inputbar {
+    background-color: #12081aee;
+    border:           1px;
+    border-color:     #9b6b8a;
+    border-radius:    8px;
+    padding:          8px 14px;
+    spacing:          8px;
+    children:         [ prompt, entry ];
+}
+
+prompt {
+    background-color: transparent;
+    text-color:       #c4687c;
+    font:             "JetBrainsMono Nerd Font Bold 12";
+}
+
+entry {
+    background-color: transparent;
+    text-color:       #ddd0e8;
+    placeholder:      "search...";
+    placeholder-color:#7a5a70;
+}
+
+listview {
+    background-color: transparent;
+    lines:            8;
+    columns:          1;
+    spacing:          2px;
+    fixed-height:     true;
+    scrollbar:        false;
+}
+
+element {
+    background-color: transparent;
+    border-radius:    7px;
+    padding:          7px 12px;
+    spacing:          10px;
+    children:         [ element-icon, element-text ];
+    orientation:      horizontal;
+}
+
+element normal normal {
+    background-color: transparent;
+    text-color:       #ddd0e8;
+}
+
+element normal urgent {
+    background-color: transparent;
+    text-color:       #d4788c;
+}
+
+element normal active {
+    background-color: transparent;
+    text-color:       #c4687c;
+}
+
+element selected normal {
+    background-color: rgba(196,104,124,0.14);
+    border:           1px;
+    border-color:     rgba(196,104,124,0.30);
+    border-radius:    7px;
+    text-color:       #c4687c;
+}
+
+element selected urgent {
+    background-color: rgba(212,120,140,0.18);
+    text-color:       #d4788c;
+}
+
+element alternate normal {
+    background-color: transparent;
+}
+
+element-icon {
+    background-color: transparent;
+    size:             22px;
+    vertical-align:   0.5;
+}
+
+element-text {
+    background-color: transparent;
+    vertical-align:   0.5;
+    text-color:       inherit;
+}
+
+scrollbar {
+    width:            2px;
+    handle-color:     #9b6b8a;
+    background-color: #12081aee;
+}
