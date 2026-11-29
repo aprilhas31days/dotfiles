@@ -105,6 +105,19 @@ tooltip {
 #battery.charging { color: #7a9e7e; }
 
 
+/* ── Center modules ───────────────────────────────────── */
+#custom-player,
+#custom-equalizer {
+  padding: 0 10px;
+}
+
+#custom-equalizer {
+  color:        #c4687c;
+  font-size:    10px;
+  padding:      0 4px;
+  letter-spacing: 1px;
+}
+
 /* ── Tray ─────────────────────────────────────────────── */
 #tray { padding: 0 8px; }
 

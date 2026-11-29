@@ -24,20 +24,6 @@ hl.bind(mod .. " + SHIFT + right", hl.dsp.window.move({ direction = "right" }))
 hl.bind(mod .. " + SHIFT + up",    hl.dsp.window.move({ direction = "up"    }))
 hl.bind(mod .. " + SHIFT + down",  hl.dsp.window.move({ direction = "down"  }))
 
--- Media
-local media_cmd = "playerctl %s && ~/.config/eww/scripts/show-media.sh &"
-
-hl.bind("XF86AudioPlay",  hl.dsp.exec_cmd(string.format(media_cmd, "play-pause")), { locked = true })
-hl.bind("XF86AudioNext",  hl.dsp.exec_cmd(string.format(media_cmd, "next")),       { locked = true })
-hl.bind("XF86AudioPrev",  hl.dsp.exec_cmd(string.format(media_cmd, "previous")),   { locked = true })
-
--- Numpad
-hl.bind("KP_Begin", hl.dsp.exec_cmd(string.format(media_cmd, "play-pause")), { locked = true })
-hl.bind("KP_Right", hl.dsp.exec_cmd(string.format(media_cmd, "next")),       { locked = true })
-hl.bind("KP_Left",  hl.dsp.exec_cmd(string.format(media_cmd, "previous")),   { locked = true })
-hl.bind("KP_End",   hl.dsp.exec_cmd("playerctl position 4-"),                { locked = true })
-hl.bind("KP_Next",  hl.dsp.exec_cmd("playerctl position 4+"),                { locked = true })
-
 -- Brightness
 hl.bind("XF86MonBrightnessUp",   hl.dsp.exec_cmd("brightnessctl set 5%+ && ~/.config/eww/scripts/show-brightness.sh &"), { locked = true })
 hl.bind("XF86MonBrightnessDown", hl.dsp.exec_cmd("brightnessctl set 5%- && ~/.config/eww/scripts/show-brightness.sh &"), { locked = true })

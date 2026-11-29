@@ -43,6 +43,36 @@
   :exclusive false
   (media-widget))
 
+; ── Media Popup ──────────────────────────────────────────────────────────────
+
+(defwidget media-popup-widget []
+  (box :class "media-popup" :orientation "v" :space-evenly false :spacing 14
+    (box :orientation "h" :space-evenly false :spacing 16
+      (box :class "popup-art-wrap" :width 80 :height 80
+        (image :path {media.art != "" ? media.art : "/home/april/.config/eww/assets/blank.png"}
+               :image-width 80 :image-height 80))
+      (box :orientation "v" :space-evenly false :spacing 6 :valign "center" :hexpand true
+        (label :class "popup-title"  :text {media.title}  :halign "start" :limit-width 20 :truncate true)
+        (label :class "popup-artist" :text {media.artist} :halign "start" :limit-width 20 :truncate true)))
+    (scale :class "popup-progress"
+           :value {media.position}
+           :min 0 :max {media.length > 0 ? media.length : 1}
+           :active false)
+    (box :orientation "h" :space-evenly true :halign "center"
+      (button :class "popup-btn"  :onclick "playerctl previous"   "⏮")
+      (button :class "popup-btn popup-play" :onclick "playerctl play-pause"
+              {media.status == "Playing" ? "⏸" : "▶"})
+      (button :class "popup-btn"  :onclick "playerctl next"       "⏭"))))
+
+(defwindow media-popup
+  :monitor 0
+  :geometry (geometry :x "0px" :y "8px"
+                      :width "320px" :height "200px"
+                      :anchor "top center")
+  :stacking "overlay"
+  :exclusive false
+  (media-popup-widget))
+
 ; ── Brightness OSD ───────────────────────────────────────────────────────────
 
 (defwidget brightness-widget []

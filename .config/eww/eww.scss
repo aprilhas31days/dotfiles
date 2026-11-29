@@ -63,6 +63,82 @@ $border:   rgba(196, 104, 124, 0.8);
     box-shadow: none;
 }
 
+// ── Media Popup ────────────────────────────────────────────────────────────
+
+.media-popup {
+    background: $bg-solid;
+    border: 1px solid $border;
+    border-radius: 16px;
+    padding: 16px;
+}
+
+.popup-art-wrap {
+    border-radius: 10px;
+    min-width: 80px;
+    min-height: 80px;
+    background: #1a0f1e;
+}
+
+.popup-title {
+    font-size: 14px;
+    font-weight: bold;
+    color: $text;
+}
+
+.popup-artist {
+    font-size: 12px;
+    color: $subtext;
+}
+
+.popup-progress trough {
+    background: #1a0f1e;
+    border-radius: 4px;
+    min-height: 3px;
+}
+
+.popup-progress highlight {
+    background: $crimson;
+    border-radius: 4px;
+}
+
+.popup-progress slider {
+    min-width: 0;
+    min-height: 0;
+    background: transparent;
+    border: none;
+    box-shadow: none;
+}
+
+.popup-btn {
+    background: transparent;
+    border: none;
+    border-radius: 50%;
+    color: $subtext;
+    font-size: 12px;
+    padding: 4px;
+    min-width: 28px;
+    min-height: 28px;
+}
+
+.popup-btn:hover {
+    background: rgba(196, 104, 124, 0.12);
+    color: $text;
+}
+
+.popup-play {
+    background: rgba(196, 104, 124, 0.15);
+    color: $crimson;
+    font-size: 18px;
+    border-radius: 50%;
+    padding: 8px;
+    min-width: 44px;
+    min-height: 44px;
+}
+
+.popup-play:hover {
+    background: rgba(196, 104, 124, 0.3);
+}
+
 // ── Brightness OSD ─────────────────────────────────────────────────────────
 
 .brightness-osd {
