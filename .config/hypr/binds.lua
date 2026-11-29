@@ -32,11 +32,11 @@ hl.bind("XF86AudioNext",  hl.dsp.exec_cmd("playerctl next && " .. notify_track),
 hl.bind("XF86AudioPrev",  hl.dsp.exec_cmd("playerctl previous && " .. notify_track), { locked = true })
 
 -- Numpad
-hl.bind("MOD5 + KP_Begin", hl.dsp.exec_cmd("swayosd-client --playerctl play-pause"),  { locked = true })
-hl.bind("MOD5 + KP_Right", hl.dsp.exec_cmd("playerctl next && " .. notify_track),     { locked = true })
-hl.bind("MOD5 + KP_Left",  hl.dsp.exec_cmd("playerctl previous && " .. notify_track), { locked = true })
-hl.bind("MOD5 + KP_End",   hl.dsp.exec_cmd("playerctl position 4-"),                  { locked = true })
-hl.bind("MOD5 + KP_Next",  hl.dsp.exec_cmd("playerctl position 4+"),                  { locked = true })
+hl.bind("KP_Begin", hl.dsp.exec_cmd("swayosd-client --playerctl play-pause"),  { locked = true })
+hl.bind("KP_Right", hl.dsp.exec_cmd("playerctl next && " .. notify_track),     { locked = true })
+hl.bind("KP_Left",  hl.dsp.exec_cmd("playerctl previous && " .. notify_track), { locked = true })
+hl.bind("KP_End",   hl.dsp.exec_cmd("playerctl position 4-"),                  { locked = true })
+hl.bind("KP_Next",  hl.dsp.exec_cmd("playerctl position 4+"),                  { locked = true })
 
 -- Brightness
 hl.bind("XF86MonBrightnessUp",   hl.dsp.exec_cmd("swayosd-client --brightness +5"), { locked = true })
