@@ -8,7 +8,7 @@
     # ── Geometry ──────────────────────────────────────
     width          = 320
     height         = (0, 100)
-    origin         = top-right
+    origin         = top-center
     offset         = (12, 12)
     scale          = 0
     notification_limit = 5
@@ -22,13 +22,13 @@
     progress_bar_corner_radius    = 2
 
     # ── Appearance ────────────────────────────────────
-    transparency        = 10
+    transparency        = 0
     separator_height    = 1
     padding             = 10
     horizontal_padding  = 14
     text_icon_padding   = 0
-    frame_width         = 1
-    frame_color         = "#c4687c44"
+    frame_width         = 2
+    frame_color         = "#c4687ccc"
     gap_size            = 6
     corner_radius       = 12
     icon_corner_radius  = 4
