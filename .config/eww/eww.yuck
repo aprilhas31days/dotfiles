@@ -1,0 +1,65 @@
+; ── Variables ────────────────────────────────────────────────────────────────
+
+(defpoll media :interval "1s"
+  :initial `{"status":"stopped","title":"","artist":"","art":"","position":0,"length":1}`
+  `~/.config/eww/scripts/media.sh`)
+
+(defpoll brightness :interval "1s"
+  :initial "0"
+  `~/.config/eww/scripts/brightness.sh`)
+
+; ── Media OSD ─────────────────────────────────────────────────────────────────
+
+(defwidget media-widget []
+  (box :class "media-osd" :orientation "h" :space-evenly false :spacing 14
+    (box :class "art-wrap" :width 56 :height 56
+      (image :path {media.art != "" ? media.art : "/home/april/.config/eww/assets/blank.png"}
+             :image-width 56 :image-height 56))
+    (box :orientation "v" :space-evenly false :spacing 4 :valign "center"
+      (label :class "media-status"
+             :text {media.status == "Playing" ? "▶" : "⏸"}
+             :halign "start")
+      (label :class "media-title"
+             :text {media.title}
+             :halign "start"
+             :limit-width 28
+             :truncate true)
+      (label :class "media-artist"
+             :text {media.artist}
+             :halign "start"
+             :limit-width 28
+             :truncate true)
+      (scale :class "media-progress"
+             :value {media.position}
+             :min 0 :max {media.length > 0 ? media.length : 1}
+             :active false))))
+
+(defwindow media-osd
+  :monitor 0
+  :geometry (geometry :x "0px" :y "8px"
+                      :width "280px" :height "100px"
+                      :anchor "top center")
+  :stacking "overlay"
+  :exclusive false
+  (media-widget))
+
+; ── Brightness OSD ───────────────────────────────────────────────────────────
+
+(defwidget brightness-widget []
+  (box :class "brightness-osd" :orientation "v" :space-evenly false :spacing 8
+    (box :orientation "h" :space-evenly false :spacing 8 :halign "center"
+      (label :class "brightness-icon" :text "󰃞")
+      (label :class "brightness-value" :text "${brightness}%"))
+    (scale :class "brightness-bar"
+           :value {brightness}
+           :min 0 :max 100
+           :active false)))
+
+(defwindow brightness-osd
+  :monitor 0
+  :geometry (geometry :x "0px" :y "32px"
+                      :width "200px" :height "56px"
+                      :anchor "bottom center")
+  :stacking "overlay"
+  :exclusive false
+  (brightness-widget))

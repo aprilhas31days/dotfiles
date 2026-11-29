@@ -1,0 +1,94 @@
+$bg:       rgba(14, 8, 22, 0.93);
+$bg-solid: #0e0816;
+$crimson:  #c4687c;
+$mauve:    #9b6b8a;
+$text:     #ddd0e8;
+$subtext:  #9b8fa8;
+$border:   rgba(196, 104, 124, 0.8);
+
+* {
+    font-family: "JetBrainsMono Nerd Font";
+    font-size: 13px;
+    color: $text;
+}
+
+// ── Media OSD ──────────────────────────────────────────────────────────────
+
+.media-osd {
+    background: $bg-solid;
+    border: 1px solid $border;
+    border-radius: 14px;
+    padding: 12px 16px;
+}
+
+.art-wrap {
+    border-radius: 8px;
+    min-width: 56px;
+    min-height: 56px;
+    background: #1a0f1e;
+}
+
+.media-status {
+    font-size: 11px;
+    color: $crimson;
+}
+
+.media-title {
+    font-size: 13px;
+    font-weight: bold;
+    color: $text;
+}
+
+.media-artist {
+    font-size: 11px;
+    color: $subtext;
+}
+
+.media-progress trough {
+    background: #1a0f1e;
+    border-radius: 4px;
+    min-height: 3px;
+}
+
+.media-progress highlight {
+    background: $crimson;
+    border-radius: 4px;
+}
+
+.media-progress slider {
+    min-width: 0;
+    min-height: 0;
+    background: transparent;
+    border: none;
+    box-shadow: none;
+}
+
+// ── Brightness OSD ─────────────────────────────────────────────────────────
+
+.brightness-osd {
+    background: $bg-solid;
+    border: 1px solid $border;
+    border-radius: 14px;
+    padding: 10px 18px;
+}
+
+.brightness-icon {
+    font-size: 15px;
+    color: $crimson;
+}
+
+.brightness-value {
+    font-size: 13px;
+    color: $text;
+}
+
+.brightness-bar trough {
+    background: #1a0f1e;
+    border-radius: 4px;
+    min-height: 4px;
+}
+
+.brightness-bar highlight {
+    background: $crimson;
+    border-radius: 4px;
+}

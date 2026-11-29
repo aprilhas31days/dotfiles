@@ -25,22 +25,22 @@ hl.bind(mod .. " + SHIFT + up",    hl.dsp.window.move({ direction = "up"    }))
 hl.bind(mod .. " + SHIFT + down",  hl.dsp.window.move({ direction = "down"  }))
 
 -- Media
-local notify_track = "sleep 0.5 && notify-send -t 3000 -h string:x-dunst-stack-tag:media '▶' \"$(playerctl metadata --format '{{title}}\n{{artist}}')\" "
+local media_cmd = "playerctl %s && ~/.config/eww/scripts/show-media.sh &"
 
-hl.bind("XF86AudioPlay",  hl.dsp.exec_cmd("swayosd-client --playerctl play-pause"),  { locked = true })
-hl.bind("XF86AudioNext",  hl.dsp.exec_cmd("playerctl next && " .. notify_track),     { locked = true })
-hl.bind("XF86AudioPrev",  hl.dsp.exec_cmd("playerctl previous && " .. notify_track), { locked = true })
+hl.bind("XF86AudioPlay",  hl.dsp.exec_cmd(string.format(media_cmd, "play-pause")), { locked = true })
+hl.bind("XF86AudioNext",  hl.dsp.exec_cmd(string.format(media_cmd, "next")),       { locked = true })
+hl.bind("XF86AudioPrev",  hl.dsp.exec_cmd(string.format(media_cmd, "previous")),   { locked = true })
 
 -- Numpad
-hl.bind("KP_Begin", hl.dsp.exec_cmd("swayosd-client --playerctl play-pause"),  { locked = true })
-hl.bind("KP_Right", hl.dsp.exec_cmd("playerctl next && " .. notify_track),     { locked = true })
-hl.bind("KP_Left",  hl.dsp.exec_cmd("playerctl previous && " .. notify_track), { locked = true })
-hl.bind("KP_End",   hl.dsp.exec_cmd("playerctl position 4-"),                  { locked = true })
-hl.bind("KP_Next",  hl.dsp.exec_cmd("playerctl position 4+"),                  { locked = true })
+hl.bind("KP_Begin", hl.dsp.exec_cmd(string.format(media_cmd, "play-pause")), { locked = true })
+hl.bind("KP_Right", hl.dsp.exec_cmd(string.format(media_cmd, "next")),       { locked = true })
+hl.bind("KP_Left",  hl.dsp.exec_cmd(string.format(media_cmd, "previous")),   { locked = true })
+hl.bind("KP_End",   hl.dsp.exec_cmd("playerctl position 4-"),                { locked = true })
+hl.bind("KP_Next",  hl.dsp.exec_cmd("playerctl position 4+"),                { locked = true })
 
 -- Brightness
-hl.bind("XF86MonBrightnessUp",   hl.dsp.exec_cmd("swayosd-client --brightness +5"), { locked = true })
-hl.bind("XF86MonBrightnessDown", hl.dsp.exec_cmd("swayosd-client --brightness -5"), { locked = true })
+hl.bind("XF86MonBrightnessUp",   hl.dsp.exec_cmd("brightnessctl set 5%+ && ~/.config/eww/scripts/show-brightness.sh &"), { locked = true })
+hl.bind("XF86MonBrightnessDown", hl.dsp.exec_cmd("brightnessctl set 5%- && ~/.config/eww/scripts/show-brightness.sh &"), { locked = true })
 
 -- Screenshots
 hl.bind("Print",           hl.dsp.exec_cmd("grimblast copysave screen ~/Pictures/$(date +%Y-%m-%d_%H-%M-%S).png"))
