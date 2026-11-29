@@ -118,7 +118,6 @@ hl.bind(mod .. " + Q",               hl.dsp.window.close())
 hl.bind(mod .. " + F",               hl.dsp.window.fullscreen())
 hl.bind(mod .. " + space",           hl.dsp.exec_cmd("rofi -show drun"))
 hl.bind(mod .. " + SHIFT + space",   hl.dsp.exec_cmd("rofi -show window"))
-hl.bind(mod .. " + E",               hl.dsp.exec_cmd("rofi -show emoji"))
 hl.bind(mod .. " + SHIFT + L",       hl.dsp.exec_cmd("hyprlock"))
 
 -- Workspaces
