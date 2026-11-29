@@ -1,7 +1,7 @@
 #!/bin/bash
 
 VIDEO="$HOME/wallpapers/hypnotic-eyes-moewalls-com.mp4"
-STATIC="$HOME/.config/hypr/eyes-static.png"
+STATIC="$HOME/wallpapers/eyes-static.png"
 AC_PATH="/sys/class/power_supply/ADP1/online"
 
 is_charging() {
