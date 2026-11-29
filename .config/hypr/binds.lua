@@ -24,6 +24,20 @@ hl.bind(mod .. " + SHIFT + right", hl.dsp.window.move({ direction = "right" }))
 hl.bind(mod .. " + SHIFT + up",    hl.dsp.window.move({ direction = "up"    }))
 hl.bind(mod .. " + SHIFT + down",  hl.dsp.window.move({ direction = "down"  }))
 
+-- Media
+local notify_track = "sleep 0.5 && notify-send -t 3000 -h string:x-dunst-stack-tag:media '▶' \"$(playerctl metadata --format '{{title}}\n{{artist}}')\" "
+
+hl.bind("XF86AudioPlay",  hl.dsp.exec_cmd("swayosd-client --playerctl play-pause"),  { locked = true })
+hl.bind("XF86AudioNext",  hl.dsp.exec_cmd("playerctl next && " .. notify_track),     { locked = true })
+hl.bind("XF86AudioPrev",  hl.dsp.exec_cmd("playerctl previous && " .. notify_track), { locked = true })
+
+-- Numpad
+hl.bind("MOD5 + KP_Begin", hl.dsp.exec_cmd("swayosd-client --playerctl play-pause"),  { locked = true })
+hl.bind("MOD5 + KP_Right", hl.dsp.exec_cmd("playerctl next && " .. notify_track),     { locked = true })
+hl.bind("MOD5 + KP_Left",  hl.dsp.exec_cmd("playerctl previous && " .. notify_track), { locked = true })
+hl.bind("MOD5 + KP_End",   hl.dsp.exec_cmd("playerctl position 4-"),                  { locked = true })
+hl.bind("MOD5 + KP_Next",  hl.dsp.exec_cmd("playerctl position 4+"),                  { locked = true })
+
 -- Brightness
 hl.bind("XF86MonBrightnessUp",   hl.dsp.exec_cmd("swayosd-client --brightness +5"), { locked = true })
 hl.bind("XF86MonBrightnessDown", hl.dsp.exec_cmd("swayosd-client --brightness -5"), { locked = true })
@@ -32,8 +46,9 @@ hl.bind("XF86MonBrightnessDown", hl.dsp.exec_cmd("swayosd-client --brightness -5
 hl.bind("Print",           hl.dsp.exec_cmd("grimblast copysave screen ~/Pictures/$(date +%Y-%m-%d_%H-%M-%S).png"))
 hl.bind(mod .. " + Print", hl.dsp.exec_cmd("grimblast copysave area ~/Pictures/$(date +%Y-%m-%d_%H-%M-%S).png"))
 
-
 hl.bind(mod .. " + SHIFT + Space", hl.dsp.window.float({ action = "toggle" }))
+
+
 
 -- App launchers
 hl.bind(mod .. " + I", hl.dsp.exec_cmd('~/.config/hypr/scripts/focus-or-launch.sh "jetbrains-idea"       "idea"'))
