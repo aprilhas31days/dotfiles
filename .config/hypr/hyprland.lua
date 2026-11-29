@@ -87,7 +87,6 @@ hl.animation({ leaf = "windowsMove", enabled = true, speed = 4,  bezier = "drift
 hl.animation({ leaf = "fade",        enabled = true, speed = 4,  bezier = "smooth"                       })
 hl.animation({ leaf = "workspaces",  enabled = true, speed = 5,  bezier = "quint",  style = "slidevert"  })
 hl.animation({ leaf = "border",      enabled = true, speed = 8,  bezier = "smooth"                       })
-hl.animation({ leaf = "borderangle", enabled = true, speed = 80, bezier = "smooth", style = "loop"       })
 
 -- ── Layouts ──────────────────────────────────────────────
 hl.config({
