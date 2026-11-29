@@ -9,6 +9,11 @@ hl.env("XDG_SESSION_TYPE",          "wayland")
 hl.env("GBM_BACKEND",               "nvidia-drm")
 hl.env("__GLX_VENDOR_LIBRARY_NAME", "nvidia")
 
+-- ── Wayland app hints ─────────────────────────────────────
+hl.env("ELECTRON_OZONE_PLATFORM_HINT", "auto")
+hl.env("QT_QPA_PLATFORM",              "wayland")
+hl.env("_JAVA_AWT_WM_NONREPARENTING",  "1")
+
 -- ── Monitor ──────────────────────────────────────────────
 hl.monitor({
     output   = "",
