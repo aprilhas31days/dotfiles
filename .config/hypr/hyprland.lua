@@ -144,10 +144,9 @@ hl.bind("XF86MonBrightnessDown", hl.dsp.exec_cmd("brightnessctl set 5%-"), { loc
 
 -- Screenshots
 hl.bind("Print",                  hl.dsp.exec_cmd("grimblast copy screen"))
-hl.bind("SHIFT + Print",          hl.dsp.exec_cmd("grimblast copy area"))
-hl.bind(mod .. " + Print",        hl.dsp.exec_cmd("grimblast copy active"))
+hl.bind(mod .. " + Print",        hl.dsp.exec_cmd("grimblast copy area"))
 hl.bind("CTRL + Print",           hl.dsp.exec_cmd("grimblast copysave screen ~/Pictures/$(date +%Y-%m-%d_%H-%M-%S).png"))
-hl.bind("CTRL + SHIFT + Print",   hl.dsp.exec_cmd("grimblast copysave area ~/Pictures/$(date +%Y-%m-%d_%H-%M-%S).png"))
+hl.bind("CTRL + " .. mod .. " + Print", hl.dsp.exec_cmd("grimblast copysave area ~/Pictures/$(date +%Y-%m-%d_%H-%M-%S).png"))
 
 -- Resize submap
 hl.bind(mod .. " + R", hl.dsp.submap("resize"))
