@@ -12,7 +12,7 @@ QtObject {
     }
 
     property var _variants: Variants {
-        model: server.trackedNotifications
+        model: server.trackedNotifications.values
 
         delegate: PanelWindow {
             required property Notification modelData

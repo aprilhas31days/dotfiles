@@ -12,7 +12,7 @@ ShellRoot {
         model: Quickshell.screens
         delegate: Scope {
             required property var modelData
-            Bar { screen: parent.modelData }
+            Bar { screen: modelData }
         }
     }
 
@@ -41,7 +41,7 @@ ShellRoot {
 
     IpcHandler {
         target: "osd"
-        function showBrightness(value) { osd.showBrightness(parseInt(value)) }
-        function showVolume(value, muted) { osd.showVolume(parseInt(value), muted === "true") }
+        function showBrightness(value: int) { osd.showBrightness(value) }
+        function showVolume(value: int, muted: bool) { osd.showVolume(value, muted) }
     }
 }
