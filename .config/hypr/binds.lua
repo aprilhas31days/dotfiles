@@ -3,7 +3,7 @@ local mod = "SUPER"
 hl.bind(mod .. " + Return",          hl.dsp.exec_cmd("kitty"))
 hl.bind(mod .. " + Q",               hl.dsp.window.close())
 hl.bind(mod .. " + F",               hl.dsp.window.fullscreen())
-hl.bind(mod .. " + space",           hl.dsp.exec_cmd("qs ipc call Launcher toggle"))
+hl.bind(mod .. " + space",           hl.dsp.exec_cmd("rofi -show drun"))
 hl.bind(mod .. " + SHIFT + L",       hl.dsp.exec_cmd("hyprlock"))
 
 -- Workspaces
@@ -25,8 +25,8 @@ hl.bind(mod .. " + SHIFT + up",    hl.dsp.window.move({ direction = "up"    }))
 hl.bind(mod .. " + SHIFT + down",  hl.dsp.window.move({ direction = "down"  }))
 
 -- Brightness
-hl.bind("XF86MonBrightnessUp",   hl.dsp.exec_cmd("brightnessctl set 5%+ && qs ipc call OSD showBrightness $(brightnessctl get) &"), { locked = true })
-hl.bind("XF86MonBrightnessDown", hl.dsp.exec_cmd("brightnessctl set 5%- && qs ipc call OSD showBrightness $(brightnessctl get) &"), { locked = true })
+hl.bind("XF86MonBrightnessUp",   hl.dsp.exec_cmd("brightnessctl set 5%+ && ~/.config/eww/scripts/show-brightness.sh &"), { locked = true })
+hl.bind("XF86MonBrightnessDown", hl.dsp.exec_cmd("brightnessctl set 5%- && ~/.config/eww/scripts/show-brightness.sh &"), { locked = true })
 
 -- Screenshots
 hl.bind("Print",           hl.dsp.exec_cmd("grimblast copysave screen ~/Pictures/$(date +%Y-%m-%d_%H-%M-%S).png"))
