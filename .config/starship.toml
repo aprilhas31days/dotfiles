@@ -1,5 +1,5 @@
 # ╔══════════════════════════════════════════╗
-# ║     starship.toml — black × rose        ║
+# ║   starship.toml — oshi no ko rice       ║
 # ╚══════════════════════════════════════════╝
 
 format = """
@@ -13,24 +13,24 @@ $character"""
 add_newline = false
 
 [character]
-success_symbol = "[❯](bold #e88ea0)"
-error_symbol = "[❯](bold #ff6b6b)"
-vimcmd_symbol = "[❮](bold #89d185)"
+success_symbol = "[❯](bold #db6786)"
+error_symbol = "[❯](bold #ff5a3c)"
+vimcmd_symbol = "[❮](bold #9b6fbd)"
 
 [directory]
-style = "bold #7aaacf"
+style = "bold #b48ad0"
 truncation_length = 3
 truncate_to_repo = true
 read_only = " 󰌾"
-read_only_style = "#e88ea0"
+read_only_style = "#db6786"
 
 [git_branch]
 symbol = " "
-style = "bold #b48ead"
+style = "bold #9b6fbd"
 format = "[$symbol$branch]($style) "
 
 [git_status]
-style = "#e88ea0"
+style = "#db6786"
 format = '([$all_status$ahead_behind]($style) )'
 conflicted = "="
 ahead = "⇡${count}"
@@ -46,7 +46,7 @@ deleted = "✘${count}"
 [cmd_duration]
 min_time = 2000
 format = "[ $duration]($style) "
-style = "italic #444444"
+style = "italic #9486a3"
 
 [nodejs]
 symbol = " "
