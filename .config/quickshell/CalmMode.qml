@@ -11,29 +11,26 @@ QtObject {
     // "auto" | "on" | "off"
     property string override_: "auto"
 
-    readonly property bool onBattery: batteryProc.onBattery
     readonly property bool active:    override_ === "on"  ? true
                                     : override_ === "off" ? false
-                                    : onBattery
+                                    : _onBattery
 
     // Poll AC status every 30s
-    QtObject {
-        id: batteryProc
-        property bool onBattery: false
+    property bool _onBattery: false
+    readonly property bool onBattery: _onBattery
 
-        property var _timer: Timer {
-            interval: 30000
-            running:  true
-            repeat:   true
-            triggeredOnStart: true
-            onTriggered: _proc.running = true
-        }
+    property var _timer: Timer {
+        interval: 30000
+        running:  true
+        repeat:   true
+        triggeredOnStart: true
+        onTriggered: _proc.running = true
+    }
 
-        property var _proc: Process {
-            command: ["sh", "-c", "cat /sys/class/power_supply/AC*/online 2>/dev/null | head -1"]
-            stdout: StdioCollector {
-                onStreamFinished: batteryProc.onBattery = text.trim() === "0"
-            }
+    property var _proc: Process {
+        command: ["sh", "-c", "cat /sys/class/power_supply/AC*/online 2>/dev/null | head -1"]
+        stdout: StdioCollector {
+            onStreamFinished: root._onBattery = text.trim() === "0"
         }
     }
 

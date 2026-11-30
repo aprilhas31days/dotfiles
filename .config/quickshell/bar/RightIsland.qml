@@ -13,10 +13,10 @@ RowLayout {
     }
 
     // Wi-Fi
-    IconBtn { icon: "network-wireless-symbolic" }
+    IconBtn { iconName: "network-wireless-symbolic" }
 
     // Volume
-    IconBtn { icon: "audio-volume-high-symbolic" }
+    IconBtn { iconName: "audio-volume-high-symbolic" }
 
     // Battery
     BatteryWidget {}

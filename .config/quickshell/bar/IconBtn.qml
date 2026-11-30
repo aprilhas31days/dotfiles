@@ -5,13 +5,13 @@ import ".."
 
 AbstractButton {
     id: root
-    property string icon
+    property string iconName
 
     implicitWidth:  28
     implicitHeight: 28
 
     contentItem: Image {
-        source:               "image://icon/" + root.icon
+        source:               "image://icon/" + root.iconName
         sourceSize:           Qt.size(18, 18)
         anchors.centerIn:     parent
         fillMode:             Image.PreserveAspectFit

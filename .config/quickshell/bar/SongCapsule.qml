@@ -1,5 +1,3 @@
-// Center island — song capsule, visible only while music is playing
-// Four looping bars animate while playing; go flat when paused.
 import QtQuick
 import QtQuick.Layouts
 import Quickshell.Services.Mpris
@@ -8,61 +6,67 @@ import ".."
 Island {
     id: root
 
-    readonly property bool isPlaying: !CalmMode.active
-                                   && mpris.player?.playbackState === MprisPlaybackState.Playing
+    readonly property var player: {
+        for (let p of (Mpris.players.values ?? [])) {
+            if (p.playbackState === MprisPlaybackState.Playing) return p
+        }
+        return Mpris.players.values?.[0] ?? null
+    }
 
-    MprisController { id: mpris }
+    readonly property bool isPlaying: !CalmMode.active
+                                   && player?.playbackState === MprisPlaybackState.Playing
+
+    visible: isPlaying || (player !== null && !CalmMode.active)
 
     contentItem: RowLayout {
         spacing: 9
 
-        // Animated equalizer bars
         Row {
             spacing: 2
             Repeater {
-                model: [0.3, 0.9, 0.5, 0.75]
-
-                Rectangle {
-                    required property real modelData
-                    property real phase: modelData
-
-                    width:  3
-                    height: 18
-                    radius: 2
-                    color:  Palette.crimson
-                    transformOrigin: Item.Bottom
+                model: 4
+                Item {
+                    required property int index
+                    width: 3; height: 18
                     anchors.verticalCenter: parent?.verticalCenter
 
-                    SequentialAnimation on scaleY {
-                        running:  root.isPlaying
-                        loops:    Animation.Infinite
-                        NumberAnimation { to: 0.85; duration: 400 + index * 100; easing.type: Easing.InOutSine }
-                        NumberAnimation { to: 0.25; duration: 400 + index * 100; easing.type: Easing.InOutSine }
-                    }
+                    Rectangle {
+                        id: bar
+                        width: parent.width; height: parent.height
+                        radius: 2
+                        color: Palette.crimson
+                        transformOrigin: Item.Bottom
 
-                    // flat when paused
-                    NumberAnimation on scaleY {
-                        running: !root.isPlaying
-                        to:      0.4
-                        duration: 200
-                    }
+                        property real barScale: 0.3 + index * 0.15
 
-                    Component.onCompleted: scaleY = phase
+                        transform: Scale {
+                            id: barScaleT
+                            origin.x: bar.width / 2
+                            origin.y: bar.height
+                            yScale: bar.barScale
+                        }
+
+                        SequentialAnimation on barScale {
+                            running: root.isPlaying
+                            loops:   Animation.Infinite
+                            NumberAnimation { to: 0.85; duration: 400 + index * 100; easing.type: Easing.InOutSine }
+                            NumberAnimation { to: 0.25; duration: 400 + index * 100; easing.type: Easing.InOutSine }
+                        }
+                        NumberAnimation on barScale {
+                            running: !root.isPlaying
+                            to: 0.4; duration: 200
+                        }
+                    }
                 }
             }
         }
 
         Text {
-            text:  mpris.player?.trackTitle ?? ""
+            text:  root.player?.trackTitle ?? ""
             color: Palette.secondary
             font { family: Palette.font; pixelSize: 12 }
             elide: Text.ElideRight
             maximumLineCount: 1
         }
-    }
-
-    // Open media popup on click
-    TapHandler {
-        onTapped: mediaPopup.toggle()
     }
 }
