@@ -8,7 +8,8 @@ import ".."
 Island {
     id: root
 
-    readonly property bool isPlaying: mpris.player?.playbackState === MprisPlaybackState.Playing
+    readonly property bool isPlaying: !CalmMode.active
+                                   && mpris.player?.playbackState === MprisPlaybackState.Playing
 
     MprisController { id: mpris }
 
