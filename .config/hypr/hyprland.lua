@@ -41,10 +41,10 @@ hl.config({
     general = {
         gaps_in     = 5,
         gaps_out    = 12,
-        border_size = 1,
+        border_size = 2,
         col = {
-            active_border   = "rgba(c4687ccc)",
-            inactive_border = "rgba(1a0f1e55)",
+            active_border   = "rgba(d6486ae6)",
+            inactive_border = "rgba(2a1f30ff)",
         },
         layout = "dwindle",
     },
@@ -55,8 +55,10 @@ hl.config({
     decoration = {
         rounding = 12,
 
-        active_opacity   = 0.92,
-        inactive_opacity = 0.78,
+        active_opacity   = 0.9,
+        inactive_opacity = 0.9,
+        dim_inactive     = true,
+        dim_strength     = 0.1,
 
         blur = {
             enabled    = true,
@@ -109,6 +111,9 @@ hl.config({
         mouse_move_enables_dpms = true,
     },
 })
+
+-- ── Window rules ─────────────────────────────────────────
+hl.windowrulev2("opacity 1.0 override 1.0 override", "class:^(kitty)$")
 
 -- ── Keybindings ──────────────────────────────────────────
 dofile(os.getenv("HOME") .. "/.config/hypr/binds.lua")
