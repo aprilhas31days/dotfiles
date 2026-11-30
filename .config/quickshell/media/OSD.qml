@@ -1,7 +1,7 @@
 import Quickshell
 import QtQuick
 import QtQuick.Layouts
-import ".."
+import "../lib" as Lib
 
 PanelWindow {
     id: root
@@ -37,9 +37,9 @@ PanelWindow {
         anchors.bottom: parent.bottom
         width: 260
         transform:    Translate { y: root.slideY }
-        radius:       Palette.radius
-        color:        Palette.raised
-        border.color: Palette.borderMid
+        radius:       Lib.Palette.radius
+        color:        Lib.Palette.raised
+        border.color: Lib.Palette.borderMid
         border.width: 1
 
         RowLayout {
@@ -48,25 +48,25 @@ PanelWindow {
 
             Text {
                 text: root.kind === "brightness" ? "☀" : root.kind === "muted" ? "🔇" : "🔊"
-                color: root.kind === "muted" ? Palette.muted : Palette.crimson
+                color: root.kind === "muted" ? Lib.Palette.muted : Lib.Palette.crimson
                 font.pixelSize: 16
             }
 
             Rectangle {
                 Layout.fillWidth: true
-                height: 6; radius: 3; color: Palette.void_
+                height: 6; radius: 3; color: Lib.Palette.void_
                 Rectangle {
                     width:  parent.width * (root.kind === "muted" ? 0.6 : root.value / 100)
                     height: parent.height; radius: parent.radius
-                    color:  root.kind === "muted" ? Palette.line : Palette.crimson
+                    color:  root.kind === "muted" ? Lib.Palette.line : Lib.Palette.crimson
                     Behavior on width { NumberAnimation { duration: 80 } }
                 }
             }
 
             Text {
                 text:  root.kind === "muted" ? "muted" : root.value + "%"
-                color: root.kind === "muted" ? Palette.muted : Palette.bright
-                font { family: Palette.font; pixelSize: 12 }
+                color: root.kind === "muted" ? Lib.Palette.muted : Lib.Palette.bright
+                font { family: Lib.Palette.font; pixelSize: 12 }
                 width: 44; horizontalAlignment: Text.AlignRight
             }
         }

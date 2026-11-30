@@ -1,7 +1,7 @@
 import QtQuick
 import QtQuick.Layouts
 import Quickshell.Hyprland
-import ".."
+import "../lib" as Lib
 
 RowLayout {
     spacing: 6
@@ -25,9 +25,9 @@ RowLayout {
             height: 8
             radius: 4
 
-            color: active     ? Palette.crimson
-                 : hasWindows ? Palette.violet
-                 :              Palette.line
+            color: active     ? Lib.Palette.crimson
+                 : hasWindows ? Lib.Palette.violet
+                 :              Lib.Palette.line
 
             Behavior on width  { NumberAnimation { duration: 150; easing.type: Easing.OutCubic } }
             Behavior on color  { ColorAnimation  { duration: 150 } }

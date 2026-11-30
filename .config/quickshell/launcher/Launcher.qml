@@ -2,7 +2,7 @@ import Quickshell
 import Quickshell.Widgets
 import QtQuick
 import QtQuick.Layouts
-import ".."
+import "../lib" as Lib
 
 PanelWindow {
     id: root
@@ -52,33 +52,33 @@ PanelWindow {
         width: 470
         implicitHeight: inputRow.height + 8 + listView.height + 48
         radius: 16
-        color: Palette.raised
-        border.color: Palette.borderMid
+        color: Lib.Palette.raised
+        border.color: Lib.Palette.borderMid
         border.width: 1
         transform: Scale { origin.x: card.width/2; origin.y: card.height/2; xScale: root.scaleVal; yScale: root.scaleVal }
 
         Rectangle {
             id: inputRow
             anchors { top: parent.top; left: parent.left; right: parent.right; margins: 12 }
-            height: 44; radius: 11; color: Palette.void_
+            height: 44; radius: 11; color: Lib.Palette.void_
 
             RowLayout {
                 anchors { fill: parent; leftMargin: 12; rightMargin: 12 }
                 spacing: 10
 
-                Text { text: "⌕"; color: Palette.muted; font.pixelSize: 18 }
+                Text { text: "⌕"; color: Lib.Palette.muted; font.pixelSize: 18 }
 
                 TextInput {
                     id: searchInput
                     Layout.fillWidth: true
                     text: root.query
-                    color: Palette.bright
-                    font { family: Palette.font; pixelSize: 14 }
+                    color: Lib.Palette.bright
+                    font { family: Lib.Palette.font; pixelSize: 14 }
                     onTextChanged: { root.query = text; root.selected = 0 }
 
                     Text {
                         anchors.fill: parent
-                        text: "Search apps"; color: Palette.muted
+                        text: "Search apps"; color: Lib.Palette.muted
                         font: parent.font; visible: parent.text === ""
                     }
                 }
@@ -92,8 +92,8 @@ PanelWindow {
                             required property string modelData
                             radius: 7
                             implicitWidth: lbl.implicitWidth + 16; height: 22
-                            color: root.mode === index ? Qt.rgba(Palette.crimson.r, Palette.crimson.g, Palette.crimson.b, 0.16) : "transparent"
-                            Text { id: lbl; anchors.centerIn: parent; text: modelData; color: root.mode === index ? Palette.crimsonText : Palette.muted; font { family: Palette.font; pixelSize: 11 } }
+                            color: root.mode === index ? Qt.rgba(Lib.Palette.crimson.r, Lib.Palette.crimson.g, Lib.Palette.crimson.b, 0.16) : "transparent"
+                            Text { id: lbl; anchors.centerIn: parent; text: modelData; color: root.mode === index ? Lib.Palette.crimsonText : Lib.Palette.muted; font { family: Lib.Palette.font; pixelSize: 11 } }
                             TapHandler { onTapped: { root.mode = index; root.selected = 0 } }
                         }
                     }
@@ -115,15 +115,15 @@ PanelWindow {
                 readonly property bool sel: index === root.selected
 
                 width: listView.width; height: 46; radius: 10
-                color: sel ? Qt.rgba(Palette.crimson.r, Palette.crimson.g, Palette.crimson.b, 0.14) : "transparent"
-                border.color: sel ? Palette.borderMid : "transparent"; border.width: 1
+                color: sel ? Qt.rgba(Lib.Palette.crimson.r, Lib.Palette.crimson.g, Lib.Palette.crimson.b, 0.14) : "transparent"
+                border.color: sel ? Lib.Palette.borderMid : "transparent"; border.width: 1
 
                 RowLayout {
                     anchors { fill: parent; leftMargin: 10; rightMargin: 10 }
                     spacing: 12
 
                     Rectangle {
-                        width: 30; height: 30; radius: 8; color: Palette.void_
+                        width: 30; height: 30; radius: 8; color: Lib.Palette.void_
                         IconImage {
                             anchors.centerIn: parent
                             source: modelData.icon ?? ""
@@ -136,16 +136,16 @@ PanelWindow {
                         spacing: 1
                         Text {
                             text: modelData.name ?? ""
-                            color: sel ? Palette.bright : Palette.secondary
-                            font.family: Palette.font
+                            color: sel ? Lib.Palette.bright : Lib.Palette.secondary
+                            font.family: Lib.Palette.font
                             font.pixelSize: 13
                             elide: Text.ElideRight
                             Layout.fillWidth: true
                         }
                         Text {
                             text: modelData.comment ?? ""
-                            color: Palette.muted
-                            font.family: Palette.font
+                            color: Lib.Palette.muted
+                            font.family: Lib.Palette.font
                             font.pixelSize: 11
                             visible: text !== ""
                         }
@@ -161,7 +161,7 @@ PanelWindow {
             anchors.bottomMargin: 10; spacing: 14
             Repeater {
                 model: ["↑↓ move", "↵ open", "Tab mode", "Esc close"]
-                Text { required property string modelData; text: modelData; color: Palette.muted; font { family: Palette.font; pixelSize: 11 } }
+                Text { required property string modelData; text: modelData; color: Lib.Palette.muted; font { family: Lib.Palette.font; pixelSize: 11 } }
             }
         }
     }

@@ -1,6 +1,6 @@
 import QtQuick
 import QtQuick.Controls
-import ".."
+import "../lib" as Lib
 
 AbstractButton {
     id: root

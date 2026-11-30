@@ -5,7 +5,7 @@ import Quickshell.Wayland
 import Quickshell.Services.Mpris
 import QtQuick
 import QtQuick.Layouts
-import ".."
+import "../lib" as Lib
 
 PanelWindow {
     id: root
@@ -39,8 +39,8 @@ PanelWindow {
         implicitWidth:  340
         implicitHeight: content.implicitHeight + 28
         radius:         16
-        color:          Palette.raised
-        border.color:   Palette.borderMid
+        color:          Lib.Palette.raised
+        border.color:   Lib.Palette.borderMid
         border.width:   1
 
         ColumnLayout {
@@ -56,7 +56,7 @@ PanelWindow {
                 Rectangle {
                     width: 84; height: 84
                     radius: 12
-                    color: Palette.line
+                    color: Lib.Palette.line
 
                     Image {
                         anchors.fill: parent
@@ -71,7 +71,7 @@ PanelWindow {
                     Text {
                         anchors.centerIn: parent
                         text:  "♪"
-                        color: Palette.muted
+                        color: Lib.Palette.muted
                         font.pixelSize: 32
                         visible: !root.player?.trackArtUrl
                     }
@@ -83,22 +83,22 @@ PanelWindow {
 
                     Text {
                         text:  root.player?.trackTitle  ?? "Nothing playing"
-                        color: Palette.bright
-                        font { family: Palette.font; pixelSize: 15; weight: Font.Medium }
+                        color: Lib.Palette.bright
+                        font { family: Lib.Palette.font; pixelSize: 15; weight: Font.Medium }
                         elide: Text.ElideRight
                         Layout.fillWidth: true
                     }
                     Text {
                         text:  root.player?.trackArtists?.join(", ") ?? ""
-                        color: Palette.secondary
-                        font { family: Palette.font; pixelSize: 13 }
+                        color: Lib.Palette.secondary
+                        font { family: Lib.Palette.font; pixelSize: 13 }
                         elide: Text.ElideRight
                         Layout.fillWidth: true
                     }
                     Text {
                         text:  root.player?.identity ?? ""
-                        color: Palette.muted
-                        font { family: Palette.font; pixelSize: 11 }
+                        color: Lib.Palette.muted
+                        font { family: Lib.Palette.font; pixelSize: 11 }
                         Layout.topMargin: 4
                     }
                 }
@@ -112,28 +112,28 @@ PanelWindow {
 
                 Text {
                     text:  formatTime(root.player?.position ?? 0)
-                    color: Palette.muted
-                    font { family: Palette.font; pixelSize: 11 }
+                    color: Lib.Palette.muted
+                    font { family: Lib.Palette.font; pixelSize: 11 }
                 }
 
                 Rectangle {
                     Layout.fillWidth: true
                     height: 4; radius: 2
-                    color: Palette.void_
+                    color: Lib.Palette.void_
 
                     Rectangle {
                         width:  parent.width * ((root.player?.position ?? 0) / Math.max(root.player?.length ?? 1, 1))
                         height: parent.height
                         radius: parent.radius
-                        color:  Palette.crimson
+                        color:  Lib.Palette.crimson
                         Behavior on width { NumberAnimation { duration: 1000 } }
                     }
                 }
 
                 Text {
                     text:  formatTime(root.player?.length ?? 0)
-                    color: Palette.muted
-                    font { family: Palette.font; pixelSize: 11 }
+                    color: Lib.Palette.muted
+                    font { family: Lib.Palette.font; pixelSize: 11 }
                 }
             }
 
@@ -151,7 +151,7 @@ PanelWindow {
                 // Play/pause — filled Crimson
                 Rectangle {
                     width: 46; height: 46; radius: 23
-                    color: Palette.crimson
+                    color: Lib.Palette.crimson
 
                     Image {
                         anchors.centerIn: parent
@@ -168,7 +168,7 @@ PanelWindow {
                 // Skip next — tinted Crimson wash
                 Rectangle {
                     width: 36; height: 36; radius: 18
-                    color: Qt.rgba(Palette.crimson.r, Palette.crimson.g, Palette.crimson.b, 0.18)
+                    color: Qt.rgba(Lib.Palette.crimson.r, Lib.Palette.crimson.g, Lib.Palette.crimson.b, 0.18)
 
                     Image {
                         anchors.centerIn: parent

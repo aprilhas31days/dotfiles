@@ -1,7 +1,7 @@
 import QtQuick
 import QtQuick.Layouts
 import Quickshell.Services.Mpris
-import ".."
+import "../lib" as Lib
 
 Island {
     id: root
@@ -13,10 +13,10 @@ Island {
         return Mpris.players.values?.[0] ?? null
     }
 
-    readonly property bool isPlaying: !CalmMode.active
+    readonly property bool isPlaying: !Lib.CalmMode.active
                                    && player?.playbackState === MprisPlaybackState.Playing
 
-    visible: isPlaying || (player !== null && !CalmMode.active)
+    visible: isPlaying || (player !== null && !Lib.CalmMode.active)
 
     contentItem: RowLayout {
         spacing: 9
@@ -34,7 +34,7 @@ Island {
                         id: bar
                         width: parent.width; height: parent.height
                         radius: 2
-                        color: Palette.crimson
+                        color: Lib.Palette.crimson
                         transformOrigin: Item.Bottom
 
                         property real barScale: 0.3 + index * 0.15
@@ -63,8 +63,8 @@ Island {
 
         Text {
             text:  root.player?.trackTitle ?? ""
-            color: Palette.secondary
-            font { family: Palette.font; pixelSize: 12 }
+            color: Lib.Palette.secondary
+            font { family: Lib.Palette.font; pixelSize: 12 }
             elide: Text.ElideRight
             maximumLineCount: 1
         }

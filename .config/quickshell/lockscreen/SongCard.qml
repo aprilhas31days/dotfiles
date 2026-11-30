@@ -3,7 +3,7 @@
 import QtQuick
 import QtQuick.Layouts
 import Quickshell.Services.Mpris
-import ".."
+import "../lib" as Lib
 
 Rectangle {
     id: root
@@ -14,8 +14,8 @@ Rectangle {
     width:  310
     implicitHeight: col.implicitHeight + 26
     radius: 16
-    color:  Qt.rgba(Palette.raised.r, Palette.raised.g, Palette.raised.b, 0.92)
-    border.color: Palette.borderCalm
+    color:  Qt.rgba(Lib.Palette.raised.r, Lib.Palette.raised.g, Lib.Palette.raised.b, 0.92)
+    border.color: Lib.Palette.borderCalm
     border.width: 1
 
     ColumnLayout {
@@ -30,7 +30,7 @@ Rectangle {
 
             Rectangle {
                 width: 46; height: 46; radius: 10
-                color: Palette.line
+                color: Lib.Palette.line
 
                 Image {
                     anchors.fill: parent
@@ -46,15 +46,15 @@ Rectangle {
                 spacing: 2
                 Text {
                     text:  root.player?.trackTitle ?? ""
-                    color: Palette.bright
-                    font { family: Palette.font; pixelSize: 14; weight: Font.Medium }
+                    color: Lib.Palette.bright
+                    font { family: Lib.Palette.font; pixelSize: 14; weight: Font.Medium }
                     elide: Text.ElideRight
                     Layout.fillWidth: true
                 }
                 Text {
                     text:  root.player?.trackArtists?.join(", ") ?? ""
-                    color: Palette.secondary
-                    font { family: Palette.font; pixelSize: 12 }
+                    color: Lib.Palette.secondary
+                    font { family: Lib.Palette.font; pixelSize: 12 }
                     elide: Text.ElideRight
                     Layout.fillWidth: true
                 }
@@ -72,8 +72,8 @@ Rectangle {
                 id: lyricBase
                 anchors.left: parent.left
                 text:  "♪ · · ·"
-                color: Palette.muted
-                font { family: Palette.font; pixelSize: 14 }
+                color: Lib.Palette.muted
+                font { family: Lib.Palette.font; pixelSize: 14 }
             }
 
             // Crimson sweep overlay
@@ -87,7 +87,7 @@ Rectangle {
 
                 Text {
                     text:  lyricBase.text
-                    color: Palette.bright
+                    color: Lib.Palette.bright
                     font:  lyricBase.font
                 }
 
@@ -144,13 +144,13 @@ Rectangle {
             Layout.fillWidth: true
             Layout.topMargin: 6
             height: 3; radius: 2
-            color: Palette.void_
+            color: Lib.Palette.void_
 
             Rectangle {
                 width:  parent.width * ((root.player?.position ?? 0) / Math.max(root.player?.length ?? 1, 1))
                 height: parent.height
                 radius: parent.radius
-                color:  Palette.crimson
+                color:  Lib.Palette.crimson
                 Behavior on width { NumberAnimation { duration: 1000 } }
             }
         }
@@ -159,9 +159,9 @@ Rectangle {
         RowLayout {
             Layout.fillWidth: true
             Layout.topMargin: 3
-            Text { text: formatTime(root.player?.position ?? 0); color: Palette.muted; font { family: Palette.font; pixelSize: 11 } }
+            Text { text: formatTime(root.player?.position ?? 0); color: Lib.Palette.muted; font { family: Lib.Palette.font; pixelSize: 11 } }
             Item  { Layout.fillWidth: true }
-            Text { text: formatTime(root.player?.length   ?? 0); color: Palette.muted; font { family: Palette.font; pixelSize: 11 } }
+            Text { text: formatTime(root.player?.length   ?? 0); color: Lib.Palette.muted; font { family: Lib.Palette.font; pixelSize: 11 } }
         }
 
         // Controls
@@ -175,7 +175,7 @@ Rectangle {
 
             Rectangle {
                 width: 38; height: 38; radius: 19
-                color: Palette.crimson
+                color: Lib.Palette.crimson
                 Image {
                     anchors.centerIn: parent
                     source: (root.player?.playbackState === MprisPlaybackState.Playing)

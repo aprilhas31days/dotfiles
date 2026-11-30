@@ -1,22 +1,37 @@
-// Right island — tray chevron (when apps exist), wifi, volume, battery
 import QtQuick
 import QtQuick.Layouts
 import Quickshell.Services.SystemTray
-import ".."
+import Quickshell.Services.UPower
+import "../lib" as Lib
 
 RowLayout {
-    spacing: 2
+    spacing: 8
 
     // Tray chevron — only shown when apps have tray icons
     TrayChevron {
-        visible: SystemTray.items.count > 0
+        visible: (SystemTray.items.values?.length ?? 0) > 0
     }
 
-    // Wi-Fi
-    IconBtn { iconName: "network-wireless-symbolic" }
+    // Separator
+    Rectangle {
+        width: 1; height: 14
+        color: Lib.Palette.line
+        visible: (SystemTray.items.values?.length ?? 0) > 0
+    }
 
-    // Volume
-    IconBtn { iconName: "audio-volume-high-symbolic" }
+    // Wi-Fi glyph
+    Text {
+        text:  "󰤨"
+        color: Lib.Palette.secondary
+        font { family: "JetBrainsMono Nerd Font"; pixelSize: 14 }
+    }
+
+    // Volume glyph
+    Text {
+        text:  "󰕾"
+        color: Lib.Palette.secondary
+        font { family: "JetBrainsMono Nerd Font"; pixelSize: 14 }
+    }
 
     // Battery
     BatteryWidget {}

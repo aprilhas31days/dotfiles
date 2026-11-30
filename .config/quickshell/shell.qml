@@ -2,6 +2,7 @@ import Quickshell
 import Quickshell.Hyprland
 import Quickshell.Io
 import QtQuick
+import "./lib" as Lib
 import "./bar"
 import "./notifications"
 import "./media"
@@ -24,9 +25,9 @@ ShellRoot {
 
     // Calm mode → Hyprland IPC
     Connections {
-        target: CalmMode
+        target: Lib.CalmMode
         function onActiveChanged() {
-            const calm = CalmMode.active
+            const calm = Lib.CalmMode.active
             Hyprland.dispatch("keyword decoration:blur:enabled " + (calm ? "false" : "true"))
             Hyprland.dispatch("keyword decoration:active_opacity "   + (calm ? "1.0" : "0.9"))
             Hyprland.dispatch("keyword decoration:inactive_opacity " + (calm ? "1.0" : "0.9"))

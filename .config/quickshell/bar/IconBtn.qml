@@ -1,7 +1,8 @@
-// Generic icon button for the right island
 import QtQuick
 import QtQuick.Controls
-import ".."
+import Quickshell
+import Quickshell.Widgets
+import "../lib" as Lib
 
 AbstractButton {
     id: root
@@ -10,17 +11,16 @@ AbstractButton {
     implicitWidth:  28
     implicitHeight: 28
 
-    contentItem: Image {
-        source:               "image://icon/" + root.iconName
-        sourceSize:           Qt.size(18, 18)
-        anchors.centerIn:     parent
-        fillMode:             Image.PreserveAspectFit
+    contentItem: IconImage {
+        source:           Quickshell.iconPath(root.iconName)
+        implicitSize:     18
+        anchors.centerIn: parent
     }
 
     Rectangle {
         anchors.fill:  parent
         radius:        6
-        color:         Palette.crimson
+        color:         Lib.Palette.crimson
         opacity:       root.hovered ? 0.15 : 0
         Behavior on opacity { NumberAnimation { duration: 120 } }
     }

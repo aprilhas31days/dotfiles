@@ -5,7 +5,7 @@
 import QtQuick
 import QtQuick.Layouts
 import Quickshell.Services.Notifications
-import ".."
+import "../lib" as Lib
 
 Rectangle {
     id: root
@@ -17,16 +17,16 @@ Rectangle {
 
     implicitWidth:  340
     implicitHeight: row.implicitHeight + 24
-    radius:         Palette.radius
+    radius:         Lib.Palette.radius
 
     // Background
-    color: isCritical ? Palette.bright : Palette.raised
+    color: isCritical ? Lib.Palette.bright : Lib.Palette.raised
 
     // Border — loud 2px solid for normal+critical, quiet Line for low
     border.width: isLow ? 1 : 2
-    border.color: isCritical ? Palette.red
-                : isLow      ? Palette.line
-                :              Palette.crimson
+    border.color: isCritical ? Lib.Palette.red
+                : isLow      ? Lib.Palette.line
+                :              Lib.Palette.crimson
 
     RowLayout {
         id: row
@@ -42,19 +42,19 @@ Rectangle {
         Rectangle {
             implicitWidth:  40
             implicitHeight: 40
-            radius:         Palette.radiusSm
+            radius:         Lib.Palette.radiusSm
             color:          iconColor()
             Layout.alignment: Qt.AlignTop
 
             function iconColor() {
-                if (root.isCritical) return Palette.red
-                if (root.isLow)      return Palette.void_
+                if (root.isCritical) return Lib.Palette.red
+                if (root.isLow)      return Lib.Palette.void_
                 // kind-based for normal
                 const h = root.n.appName.toLowerCase()
-                if (h.includes("battery") || h.includes("power")) return Palette.amber
-                if (h.includes("error") || h.includes("fail"))    return Palette.red
-                if (h.includes("done") || h.includes("success"))  return Palette.sage
-                return Palette.crimson
+                if (h.includes("battery") || h.includes("power")) return Lib.Palette.amber
+                if (h.includes("error") || h.includes("fail"))    return Lib.Palette.red
+                if (h.includes("done") || h.includes("success"))  return Lib.Palette.sage
+                return Lib.Palette.crimson
             }
 
             Image {
@@ -73,16 +73,16 @@ Rectangle {
 
             Text {
                 text:    n.summary
-                color:   root.isCritical ? Palette.void_ : Palette.bright
-                font { family: Palette.font; pixelSize: 13; weight: Font.Medium }
+                color:   root.isCritical ? Lib.Palette.void_ : Lib.Palette.bright
+                font { family: Lib.Palette.font; pixelSize: 13; weight: Font.Medium }
                 elide:   Text.ElideRight
                 Layout.fillWidth: true
             }
 
             Text {
                 text:    n.body
-                color:   root.isCritical ? "#4a3550" : Palette.secondary
-                font { family: Palette.font; pixelSize: 12 }
+                color:   root.isCritical ? "#4a3550" : Lib.Palette.secondary
+                font { family: Lib.Palette.font; pixelSize: 12 }
                 wrapMode: Text.WordWrap
                 Layout.fillWidth: true
                 visible: text !== ""

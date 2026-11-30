@@ -1,15 +1,15 @@
 // Center island — fixed clock, no seconds
 import QtQuick
 import QtQuick.Layouts
-import ".."
+import "../lib" as Lib
 
 RowLayout {
     spacing: 10
 
     Text {
         text:  Qt.formatTime(new Date(), "hh:mm")
-        color: Palette.bright
-        font { family: Palette.font; pixelSize: 13; weight: Font.Medium }
+        color: Lib.Palette.bright
+        font { family: Lib.Palette.font; pixelSize: 13; weight: Font.Medium }
 
         Timer {
             interval: 10000
@@ -21,8 +21,8 @@ RowLayout {
 
     Text {
         text:  Qt.formatDate(new Date(), "ddd d MMM")
-        color: Palette.muted
-        font { family: Palette.font; pixelSize: 12 }
+        color: Lib.Palette.muted
+        font { family: Lib.Palette.font; pixelSize: 12 }
 
         Timer {
             interval: 60000

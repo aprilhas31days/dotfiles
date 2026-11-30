@@ -6,7 +6,7 @@ import Quickshell.Wayland
 import Quickshell.Services.Mpris
 import QtQuick
 import QtQuick.Layouts
-import ".."
+import "../lib" as Lib
 
 WlSessionLock {
     id: root
@@ -33,8 +33,8 @@ WlSessionLock {
             Text {
                 Layout.alignment: Qt.AlignHCenter
                 text:  Qt.formatTime(new Date(), "hh:mm")
-                color: Palette.bright
-                font { family: Palette.font; pixelSize: 64; weight: Font.Medium }
+                color: Lib.Palette.bright
+                font { family: Lib.Palette.font; pixelSize: 64; weight: Font.Medium }
                 Timer { interval: 10000; running: true; repeat: true; onTriggered: parent.text = Qt.formatTime(new Date(), "hh:mm") }
             }
 
@@ -43,8 +43,8 @@ WlSessionLock {
                 Layout.alignment: Qt.AlignHCenter
                 Layout.topMargin: 8
                 text:  Qt.formatDate(new Date(), "dddd, d MMMM")
-                color: Palette.secondary
-                font { family: Palette.font; pixelSize: 14 }
+                color: Lib.Palette.secondary
+                font { family: Lib.Palette.font; pixelSize: 14 }
                 Timer { interval: 60000; running: true; repeat: true; onTriggered: parent.text = Qt.formatDate(new Date(), "dddd, d MMMM") }
             }
 
@@ -55,7 +55,7 @@ WlSessionLock {
                 width: 260; height: 46
                 radius: 12
                 color:  Qt.rgba(0.039, 0.024, 0.063, 0.8)
-                border.color: authFailed ? Palette.red : Palette.borderMid
+                border.color: authFailed ? Lib.Palette.red : Lib.Palette.borderMid
                 border.width: 1
 
                 property bool authFailed: false
@@ -79,7 +79,7 @@ WlSessionLock {
                             model: pwInput.text.length
                             Rectangle {
                                 width: 8; height: 8; radius: 4
-                                color: parent.parent.parent.parent.authFailed ? Palette.red : Palette.crimson
+                                color: parent.parent.parent.parent.authFailed ? Lib.Palette.red : Lib.Palette.crimson
                             }
                         }
                     }
@@ -101,8 +101,8 @@ WlSessionLock {
                 Layout.alignment:   Qt.AlignHCenter
                 Layout.topMargin:   8
                 text:   "Wrong password. Try again"
-                color:  Palette.red
-                font { family: Palette.font; pixelSize: 12 }
+                color:  Lib.Palette.red
+                font { family: Lib.Palette.font; pixelSize: 12 }
                 visible: authFailMsg
                 property bool authFailMsg: false
             }
@@ -111,7 +111,7 @@ WlSessionLock {
             SongCard {
                 Layout.alignment:   Qt.AlignHCenter
                 Layout.topMargin:   20
-                visible: !CalmMode.active && mpris.player !== null
+                visible: !Lib.CalmMode.active && mpris.player !== null
                 MprisController { id: mpris }
             }
         }

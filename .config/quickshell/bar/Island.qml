@@ -1,7 +1,7 @@
 // Reusable bar island — solid Void pill with calm (25%) Crimson border
 import QtQuick
 import QtQuick.Layouts
-import ".."
+import "../lib" as Lib
 
 Rectangle {
     id: root
@@ -9,9 +9,9 @@ Rectangle {
 
     implicitWidth:  loader.implicitWidth  + 24
     implicitHeight: 34
-    radius:         Palette.radius
-    color:          Palette.void_
-    border.color:   Palette.borderCalm
+    radius:         Lib.Palette.radius
+    color:          Lib.Palette.void_
+    border.color:   Lib.Palette.borderCalm
     border.width:   1
 
     Loader {

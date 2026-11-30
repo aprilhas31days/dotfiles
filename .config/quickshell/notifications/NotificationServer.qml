@@ -1,7 +1,7 @@
 import Quickshell
 import Quickshell.Services.Notifications
 import QtQuick
-import ".."
+import "../lib" as Lib
 
 QtObject {
     id: root
@@ -55,9 +55,9 @@ QtObject {
                     anchors.fill:    parent
                     anchors.margins: -6
                     color:           "transparent"
-                    border.color:    Palette.void_
+                    border.color:    Lib.Palette.void_
                     border.width:    6
-                    radius:          Palette.radius + 6
+                    radius:          Lib.Palette.radius + 6
                     z: -1
                 }
             }
