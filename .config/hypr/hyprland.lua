@@ -112,9 +112,6 @@ hl.config({
     },
 })
 
--- ── Window rules ─────────────────────────────────────────
-hl.windowrulev2("opacity 1.0 override 1.0 override", "class:^(kitty)$")
-
 -- ── Keybindings ──────────────────────────────────────────
 dofile(os.getenv("HOME") .. "/.config/hypr/binds.lua")
 
