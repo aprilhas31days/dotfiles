@@ -1,5 +1,3 @@
-// Lockscreen song card — art, title, artist, karaoke lyric line,
-// scrolling waveform canvas, progress line, playback controls
 import QtQuick
 import QtQuick.Layouts
 import Quickshell.Services.Mpris
@@ -8,8 +6,12 @@ import "../lib" as Lib
 Rectangle {
     id: root
 
-    property alias player: _mpris.player
-    MprisController { id: _mpris }
+    readonly property var player: {
+        for (const p of (Mpris.players.values ?? [])) {
+            if (p.playbackState === MprisPlaybackState.Playing) return p
+        }
+        return Mpris.players.values?.[0] ?? null
+    }
 
     width:  310
     implicitHeight: col.implicitHeight + 26
@@ -23,7 +25,6 @@ Rectangle {
         anchors { left: parent.left; right: parent.right; top: parent.top; margins: 13 }
         spacing: 0
 
-        // Art + title row
         RowLayout {
             Layout.fillWidth: true
             spacing: 12
@@ -61,48 +62,6 @@ Rectangle {
             }
         }
 
-        // Lyric line (karaoke sweep — static placeholder without timed source)
-        Item {
-            Layout.fillWidth: true
-            Layout.topMargin: 10
-            height: 20
-            visible: root.player !== null
-
-            Text {
-                id: lyricBase
-                anchors.left: parent.left
-                text:  "♪ · · ·"
-                color: Lib.Palette.muted
-                font { family: Lib.Palette.font; pixelSize: 14 }
-            }
-
-            // Crimson sweep overlay
-            Rectangle {
-                anchors.left: lyricBase.left
-                anchors.top:  lyricBase.top
-                width:  lyricSweep.progress * lyricBase.width
-                height: lyricBase.height
-                color:  "transparent"
-                clip:   true
-
-                Text {
-                    text:  lyricBase.text
-                    color: Lib.Palette.bright
-                    font:  lyricBase.font
-                }
-
-                NumberAnimation on width {
-                    id: lyricSweep
-                    property real progress: 0
-                    from:     0
-                    to:       lyricBase.width
-                    duration: 4500
-                    loops:    Animation.Infinite
-                    running:  root.player?.playbackState === MprisPlaybackState.Playing
-                }
-            }
-        }
-
         // Waveform canvas
         Canvas {
             id: waveCanvas
@@ -123,11 +82,11 @@ Rectangle {
                 ctx.clearRect(0, 0, width, height)
                 const N = 56, bw = 3, sp = (width - bw) / (N - 1)
                 for (let j = 0; j < N; j++) {
-                    const k    = j - phase
-                    const v    = 0.15 + 0.7 * (0.5 + 0.3 * Math.sin(k * 0.9) + 0.2 * Math.sin(k * 2.1 + 1.7))
-                    const H    = 4 + v * (height - 8)
-                    const x    = width - bw - j * sp
-                    const al   = j === 0 ? 1.0 : 0.15 + 0.85 * (x / width)
+                    const k  = j - phase
+                    const v  = 0.15 + 0.7 * (0.5 + 0.3 * Math.sin(k * 0.9) + 0.2 * Math.sin(k * 2.1 + 1.7))
+                    const H  = 4 + v * (height - 8)
+                    const x  = width - bw - j * sp
+                    const al = j === 0 ? 1.0 : 0.15 + 0.85 * (x / width)
                     ctx.fillStyle = j === 0
                         ? "rgba(237,229,245,1)"
                         : `rgba(214,72,106,${al.toFixed(2)})`
@@ -155,7 +114,6 @@ Rectangle {
             }
         }
 
-        // Time stamps
         RowLayout {
             Layout.fillWidth: true
             Layout.topMargin: 3
@@ -169,25 +127,33 @@ Rectangle {
             Layout.alignment: Qt.AlignHCenter
             Layout.topMargin: 6
             Layout.bottomMargin: 0
-            spacing: 12
+            spacing: 16
 
-            MediaBtn { icon: "media-skip-backward-symbolic"; size: 30; onClicked: root.player?.previous() }
+            Text {
+                text: "󰒮"
+                color: Lib.Palette.secondary
+                font { family: "JetBrainsMono Nerd Font"; pixelSize: 20 }
+                TapHandler { onTapped: root.player?.previous() }
+            }
 
             Rectangle {
                 width: 38; height: 38; radius: 19
                 color: Lib.Palette.crimson
-                Image {
+                Text {
                     anchors.centerIn: parent
-                    source: (root.player?.playbackState === MprisPlaybackState.Playing)
-                            ? "image://icon/media-playback-pause-symbolic"
-                            : "image://icon/media-playback-start-symbolic"
-                    sourceSize: Qt.size(22, 22)
-                    fillMode:   Image.PreserveAspectFit
+                    text: (root.player?.playbackState === MprisPlaybackState.Playing) ? "󰏤" : "󰐊"
+                    color: Lib.Palette.bright
+                    font { family: "JetBrainsMono Nerd Font"; pixelSize: 18 }
                 }
                 TapHandler { onTapped: root.player?.togglePlaying() }
             }
 
-            MediaBtn { icon: "media-skip-forward-symbolic"; size: 30; onClicked: root.player?.next() }
+            Text {
+                text: "󰒭"
+                color: Lib.Palette.secondary
+                font { family: "JetBrainsMono Nerd Font"; pixelSize: 20 }
+                TapHandler { onTapped: root.player?.next() }
+            }
         }
     }
 

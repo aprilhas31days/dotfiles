@@ -7,6 +7,7 @@ import "./bar"
 import "./notifications"
 import "./media"
 import "./launcher"
+import "./lockscreen"
 
 ShellRoot {
     Variants {
@@ -44,5 +45,12 @@ ShellRoot {
         target: "osd"
         function showBrightness(value: int) { osd.showBrightness(value) }
         function showVolume(value: int, muted: bool) { osd.showVolume(value, muted) }
+    }
+
+    Lockscreen { id: lockscreen }
+
+    IpcHandler {
+        target: "lockscreen"
+        function lock() { lockscreen.lock() }
     }
 }
