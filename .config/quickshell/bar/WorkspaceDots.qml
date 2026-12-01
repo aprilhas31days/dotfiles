@@ -20,16 +20,16 @@ RowLayout {
                 return false
             }
 
-            width:  active ? 22 : 8
-            height: 8
+            implicitWidth:  active ? 22 : 8
+            implicitHeight: 8
             radius: 4
 
             color: active     ? Lib.Palette.crimson
                  : hasWindows ? Lib.Palette.violet
                  :              Lib.Palette.line
 
-            Behavior on width  { NumberAnimation { duration: 150; easing.type: Easing.OutCubic } }
-            Behavior on color  { ColorAnimation  { duration: 150 } }
+            Behavior on implicitWidth { NumberAnimation { duration: 150; easing.type: Easing.OutCubic } }
+            Behavior on color         { ColorAnimation  { duration: 150 } }
         }
     }
 }
