@@ -18,10 +18,8 @@ PanelWindow {
 
     property bool   shown:    false
     property string query:    ""
-    property int    mode:     0
     property int    selected: 0
 
-    readonly property var modeNames: ["Apps", "Files", "Run"]
     readonly property var entries: DesktopEntries.applications.values?.filter(e =>
         query === "" || e.name.toLowerCase().includes(query.toLowerCase())
     ) ?? []
@@ -72,29 +70,12 @@ PanelWindow {
                         if (event.key === Qt.Key_Return) { root.launch(root.entries[root.selected]); event.accepted = true }
                         if (event.key === Qt.Key_Down)   { root.selected = Math.min(root.selected + 1, root.entries.length - 1); event.accepted = true }
                         if (event.key === Qt.Key_Up)     { root.selected = Math.max(root.selected - 1, 0); event.accepted = true }
-                        if (event.key === Qt.Key_Tab)    { root.mode = (root.mode + 1) % root.modeNames.length; event.accepted = true }
                     }
 
                     Text {
                         anchors.fill: parent
                         text: "Search apps"; color: Lib.Palette.muted
                         font: parent.font; visible: parent.text === ""
-                    }
-                }
-
-                Row {
-                    spacing: 4
-                    Repeater {
-                        model: root.modeNames
-                        Rectangle {
-                            required property int index
-                            required property string modelData
-                            radius: 7
-                            implicitWidth: lbl.implicitWidth + 16; height: 22
-                            color: root.mode === index ? Qt.rgba(Lib.Palette.crimson.r, Lib.Palette.crimson.g, Lib.Palette.crimson.b, 0.16) : "transparent"
-                            Text { id: lbl; anchors.centerIn: parent; text: modelData; color: root.mode === index ? Lib.Palette.crimsonText : Lib.Palette.muted; font { family: Lib.Palette.font; pixelSize: 11 } }
-                            TapHandler { onTapped: { root.mode = index; root.selected = 0 } }
-                        }
                     }
                 }
             }
@@ -159,7 +140,7 @@ PanelWindow {
             anchors { bottom: parent.bottom; left: parent.left; margins: 16 }
             anchors.bottomMargin: 10; spacing: 14
             Repeater {
-                model: ["↑↓ move", "↵ open", "Tab mode", "Esc close"]
+                model: ["↑↓ move", "↵ open", "Esc close"]
                 Text { required property string modelData; text: modelData; color: Lib.Palette.muted; font { family: Lib.Palette.font; pixelSize: 11 } }
             }
         }
