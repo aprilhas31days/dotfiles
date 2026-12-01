@@ -18,22 +18,15 @@ RowLayout {
       : level <= 30 ? Lib.Palette.amber
       :               Lib.Palette.secondary
 
-    // Charging bolt — only when plugged in
+    // Battery icon — 󰂄 when charging, level glyph otherwise
     Text {
-        visible: parent.charging
-        text:    "󱐋"
-        color:   Lib.Palette.sage
-        font { family: "JetBrainsMono Nerd Font"; pixelSize: 12 }
-    }
-
-    // Battery level icon
-    Text {
-        text: parent.level > 90 ? "󰁹"
-            : parent.level > 70 ? "󰂁"
-            : parent.level > 50 ? "󰁿"
-            : parent.level > 30 ? "󰁽"
-            : parent.level > 15 ? "󰁻"
-            :                     "󰂃"
+        text: parent.charging    ? "󰂄"
+            : parent.level > 90  ? "󰁹"
+            : parent.level > 70  ? "󰂁"
+            : parent.level > 50  ? "󰁿"
+            : parent.level > 30  ? "󰁽"
+            : parent.level > 15  ? "󰁻"
+            :                      "󰂃"
         color: parent.stateColor
         font { family: "JetBrainsMono Nerd Font"; pixelSize: 14 }
     }
