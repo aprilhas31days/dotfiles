@@ -118,7 +118,7 @@ dofile(os.getenv("HOME") .. "/.config/hypr/binds.lua")
 -- ── Autostart ────────────────────────────────────────────
 hl.on("hyprland.start", function()
     hl.exec_cmd("~/.config/hypr/scripts/wallpaper.sh")
-    hl.exec_cmd("qs")
+    hl.exec_cmd("qs --no-duplicate")
     hl.exec_cmd("hyprsunset")
     hl.exec_cmd("hypridle")
 end)
