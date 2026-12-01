@@ -3,7 +3,7 @@ local mod = "SUPER"
 hl.bind(mod .. " + Return",          hl.dsp.exec_cmd("kitty"))
 hl.bind(mod .. " + Q",               hl.dsp.window.close())
 hl.bind(mod .. " + F",               hl.dsp.window.fullscreen())
-hl.bind(mod .. " + space",           hl.dsp.exec_cmd("qs ipc call Launcher toggle"))
+hl.bind(mod .. " + space",           hl.dsp.exec_cmd("qs ipc call launcher toggle"))
 hl.bind(mod .. " + SHIFT + L",       hl.dsp.exec_cmd("hyprlock"))
 
 -- Workspaces
@@ -25,8 +25,13 @@ hl.bind(mod .. " + SHIFT + up",    hl.dsp.window.move({ direction = "up"    }))
 hl.bind(mod .. " + SHIFT + down",  hl.dsp.window.move({ direction = "down"  }))
 
 -- Brightness
-hl.bind("XF86MonBrightnessUp",   hl.dsp.exec_cmd("brightnessctl set 5%+ && qs ipc call OSD showBrightness $(brightnessctl get) &"), { locked = true })
-hl.bind("XF86MonBrightnessDown", hl.dsp.exec_cmd("brightnessctl set 5%- && qs ipc call OSD showBrightness $(brightnessctl get) &"), { locked = true })
+hl.bind("XF86MonBrightnessUp",   hl.dsp.exec_cmd("brightnessctl set 5%+ && qs ipc call osd showBrightness $(brightnessctl -m get | cut -d, -f4 | tr -d %) &"), { locked = true })
+hl.bind("XF86MonBrightnessDown", hl.dsp.exec_cmd("brightnessctl set 5%- && qs ipc call osd showBrightness $(brightnessctl -m get | cut -d, -f4 | tr -d %) &"), { locked = true })
+
+-- Volume
+hl.bind("XF86AudioRaiseVolume", hl.dsp.exec_cmd("wpctl set-volume @DEFAULT_AUDIO_SINK@ 5%+ && qs ipc call osd showVolume $(wpctl get-volume @DEFAULT_AUDIO_SINK@ | awk '{printf \"%d\", $2*100}') false &"), { locked = true })
+hl.bind("XF86AudioLowerVolume", hl.dsp.exec_cmd("wpctl set-volume @DEFAULT_AUDIO_SINK@ 5%- && qs ipc call osd showVolume $(wpctl get-volume @DEFAULT_AUDIO_SINK@ | awk '{printf \"%d\", $2*100}') false &"), { locked = true })
+hl.bind("XF86AudioMute",        hl.dsp.exec_cmd("wpctl set-mute @DEFAULT_AUDIO_SINK@ toggle && qs ipc call osd showVolume 0 $(wpctl get-volume @DEFAULT_AUDIO_SINK@ | grep -q MUTED && echo true || echo false) &"), { locked = true })
 
 -- Screenshots
 hl.bind("Print",           hl.dsp.exec_cmd("grimblast copysave screen ~/Pictures/$(date +%Y-%m-%d_%H-%M-%S).png"))

@@ -126,7 +126,7 @@ PanelWindow {
                         width: 30; height: 30; radius: 8; color: Lib.Palette.void_
                         IconImage {
                             anchors.centerIn: parent
-                            source: modelData.icon ?? ""
+                            source: Quickshell.iconPath(modelData.icon ?? "")
                             implicitSize: 18
                         }
                     }
@@ -169,6 +169,6 @@ PanelWindow {
     function launch(entry) {
         if (!entry) return
         close()
-        Process.start(["sh", "-c", entry.executeCommand])
+        entry.execute()
     }
 }

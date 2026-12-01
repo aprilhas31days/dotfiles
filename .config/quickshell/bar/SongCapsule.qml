@@ -2,9 +2,12 @@ import QtQuick
 import QtQuick.Layouts
 import Quickshell.Services.Mpris
 import "../lib" as Lib
+import "../media"
 
 Island {
     id: root
+
+    MediaPopup { id: mediaPopup }
 
     readonly property var player: {
         for (let p of (Mpris.players.values ?? [])) {
@@ -69,4 +72,6 @@ Island {
             maximumLineCount: 1
         }
     }
+
+    TapHandler { onTapped: mediaPopup.toggle() }
 }

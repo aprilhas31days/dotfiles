@@ -1,7 +1,6 @@
 // Media popup — opens from the song capsule, closes on click-away
 // Art · title · artist · source · progress · shuffle prev play next repeat
 import Quickshell
-import Quickshell.Wayland
 import Quickshell.Services.Mpris
 import QtQuick
 import QtQuick.Layouts
@@ -13,18 +12,20 @@ PanelWindow {
 
     function toggle() { visible_ = !visible_ }
 
-    WlLayerSurface.layer:   WlLayerSurface.Layer.Overlay
-    WlLayerSurface.anchors: WlLayerSurface.Anchors.Top
-                          | WlLayerSurface.Anchors.HorizontalCenter
-    WlLayerSurface.margins.top: 44
+    anchors { top: true; left: true; right: true }
+    margins.top: 44
+    exclusionMode: ExclusionMode.Ignore
 
-    width:  360
-    height: visible_ ? card.implicitHeight : 0
+    implicitHeight: visible_ ? card.implicitHeight + 2 : 1
     color:  "transparent"
     visible: visible_
 
-    MprisController { id: mpris }
-    readonly property var player: mpris.player
+    readonly property var player: {
+        for (const p of (Mpris.players.values ?? [])) {
+            if (p.playbackState === MprisPlaybackState.Playing) return p
+        }
+        return Mpris.players.values?.[0] ?? null
+    }
 
     // Slide down 8px from capsule
     property real slideY: visible_ ? 0 : -8
@@ -143,43 +144,56 @@ PanelWindow {
                 Layout.alignment: Qt.AlignHCenter
                 Layout.topMargin: 12
                 Layout.bottomMargin: 0
-                spacing: 12
+                spacing: 8
 
-                MediaBtn { icon: "media-playlist-shuffle-symbolic"; size: 28; onClicked: root.player?.shuffle() }
-                MediaBtn { icon: "media-skip-backward-symbolic";    size: 36; onClicked: root.player?.previous() }
+                // Shuffle
+                Rectangle {
+                    width: 32; height: 32; radius: 8; color: "transparent"
+                    Text { anchors.centerIn: parent; text: "󰒝"; color: Lib.Palette.muted; font { family: "JetBrainsMono Nerd Font"; pixelSize: 16 } }
+                    TapHandler { onTapped: root.player?.shuffle() }
+                    HoverHandler { id: hShuffle }
+                    Rectangle { anchors.fill: parent; radius: 8; color: Lib.Palette.crimson; opacity: hShuffle.hovered ? 0.12 : 0 }
+                }
 
-                // Play/pause — filled Crimson
+                // Previous
+                Rectangle {
+                    width: 36; height: 36; radius: 18; color: "transparent"
+                    Text { anchors.centerIn: parent; text: "󰒮"; color: Lib.Palette.secondary; font { family: "JetBrainsMono Nerd Font"; pixelSize: 18 } }
+                    TapHandler { onTapped: root.player?.previous() }
+                    HoverHandler { id: hPrev }
+                    Rectangle { anchors.fill: parent; radius: 18; color: Lib.Palette.crimson; opacity: hPrev.hovered ? 0.12 : 0 }
+                }
+
+                // Play/pause — filled Crimson pill
                 Rectangle {
                     width: 46; height: 46; radius: 23
                     color: Lib.Palette.crimson
-
-                    Image {
+                    Text {
                         anchors.centerIn: parent
-                        source: (root.player?.playbackState === MprisPlaybackState.Playing)
-                                ? "image://icon/media-playback-pause-symbolic"
-                                : "image://icon/media-playback-start-symbolic"
-                        sourceSize: Qt.size(26, 26)
-                        fillMode: Image.PreserveAspectFit
+                        text: (root.player?.playbackState === MprisPlaybackState.Playing) ? "󰏤" : "󰐊"
+                        color: Lib.Palette.bright
+                        font { family: "JetBrainsMono Nerd Font"; pixelSize: 20 }
                     }
-
                     TapHandler { onTapped: root.player?.togglePlaying() }
                 }
 
-                // Skip next — tinted Crimson wash
+                // Next
                 Rectangle {
-                    width: 36; height: 36; radius: 18
-                    color: Qt.rgba(Lib.Palette.crimson.r, Lib.Palette.crimson.g, Lib.Palette.crimson.b, 0.18)
-
-                    Image {
-                        anchors.centerIn: parent
-                        source:     "image://icon/media-skip-forward-symbolic"
-                        sourceSize: Qt.size(22, 22)
-                        fillMode:   Image.PreserveAspectFit
-                    }
+                    width: 36; height: 36; radius: 18; color: "transparent"
+                    Text { anchors.centerIn: parent; text: "󰒭"; color: Lib.Palette.secondary; font { family: "JetBrainsMono Nerd Font"; pixelSize: 18 } }
                     TapHandler { onTapped: root.player?.next() }
+                    HoverHandler { id: hNext }
+                    Rectangle { anchors.fill: parent; radius: 18; color: Lib.Palette.crimson; opacity: hNext.hovered ? 0.12 : 0 }
                 }
 
-                MediaBtn { icon: "media-playlist-repeat-symbolic"; size: 28; onClicked: root.player?.repeat() }
+                // Repeat
+                Rectangle {
+                    width: 32; height: 32; radius: 8; color: "transparent"
+                    Text { anchors.centerIn: parent; text: "󰑖"; color: Lib.Palette.muted; font { family: "JetBrainsMono Nerd Font"; pixelSize: 16 } }
+                    TapHandler { onTapped: root.player?.repeat() }
+                    HoverHandler { id: hRepeat }
+                    Rectangle { anchors.fill: parent; radius: 8; color: Lib.Palette.crimson; opacity: hRepeat.hovered ? 0.12 : 0 }
+                }
             }
         }
     }
