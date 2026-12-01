@@ -33,16 +33,7 @@ PanelWindow {
         id: overlay
         anchors.fill: parent
         color: Qt.rgba(0, 0, 0, 0.35)
-        focus: true
         TapHandler { onTapped: root.close() }
-
-        Keys.onPressed: (event) => {
-            if (event.key === Qt.Key_Escape)  { root.close(); event.accepted = true }
-            if (event.key === Qt.Key_Return)  { root.launch(root.entries[root.selected]); event.accepted = true }
-            if (event.key === Qt.Key_Down)    { root.selected = Math.min(root.selected + 1, root.entries.length - 1); event.accepted = true }
-            if (event.key === Qt.Key_Up)      { root.selected = Math.max(root.selected - 1, 0); event.accepted = true }
-            if (event.key === Qt.Key_Tab)     { root.mode = (root.mode + 1) % root.modeNames.length; event.accepted = true }
-        }
     }
 
     Rectangle {
@@ -75,6 +66,14 @@ PanelWindow {
                     color: Lib.Palette.bright
                     font { family: Lib.Palette.font; pixelSize: 14 }
                     onTextChanged: { root.query = text; root.selected = 0 }
+
+                    Keys.onPressed: (event) => {
+                        if (event.key === Qt.Key_Escape) { root.close(); event.accepted = true }
+                        if (event.key === Qt.Key_Return) { root.launch(root.entries[root.selected]); event.accepted = true }
+                        if (event.key === Qt.Key_Down)   { root.selected = Math.min(root.selected + 1, root.entries.length - 1); event.accepted = true }
+                        if (event.key === Qt.Key_Up)     { root.selected = Math.max(root.selected - 1, 0); event.accepted = true }
+                        if (event.key === Qt.Key_Tab)    { root.mode = (root.mode + 1) % root.modeNames.length; event.accepted = true }
+                    }
 
                     Text {
                         anchors.fill: parent
