@@ -8,6 +8,8 @@ powered=$(printf '%s\n' "$info" | awk '/Powered:/{print $2; exit}')
 disc=$(printf '%s\n' "$info"    | awk '/Discovering:/{print $2; exit}')
 printf 'A %s %s\n' "${powered:-no}" "${disc:-no}"
 
+[ "${powered:-no}" = "yes" ] || exit 0
+
 bluetoothctl devices 2>/dev/null | while read -r _ mac name; do
     [ -z "$mac" ] && continue
     dinfo=$(bluetoothctl info "$mac" 2>/dev/null) || dinfo=""
