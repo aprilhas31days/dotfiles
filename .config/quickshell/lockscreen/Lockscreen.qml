@@ -9,33 +9,34 @@ import "../lib" as Lib
 WlSessionLock {
     id: root
 
-    property string pendingPassword: ""
-
     function lock() { root.locked = true }
 
-    PamContext {
-        id: pam
-        config: "hyprlock"
-        user:   "april"
-
-        onResponseRequiredChanged: {
-            if (responseRequired && root.pendingPassword !== "") {
-                pam.respond(root.pendingPassword)
-                root.pendingPassword = ""
-            }
-        }
-
-        onCompleted: (result) => {
-            if (result === PamResult.Success) {
-                root.unlock()
-            } else {
-                pwBox.authFailed = true
-                pwInput.text = ""
-            }
-        }
-    }
-
     WlSessionLockSurface {
+        Component.onCompleted: pwInput.forceActiveFocus()
+
+        // PAM lives here so it shares scope with pwInput and pwBox
+        PamContext {
+            id: pam
+            config: "hyprlock"
+            user:   "april"
+
+            onResponseRequiredChanged: {
+                if (responseRequired) {
+                    pam.respond(pwInput.text)
+                    pwInput.text = ""
+                }
+            }
+
+            onCompleted: (result) => {
+                if (result === PamResult.Success) {
+                    root.unlock()
+                } else {
+                    pwBox.authFailed = true
+                    pwInput.text = ""
+                }
+            }
+        }
+
         Image {
             anchors.fill: parent
             source:       "/home/april/wallpapers/eyes-static.png"
@@ -112,14 +113,8 @@ WlSessionLock {
                     color:        "transparent"
                     focus:        true
                     onTextEdited: pwBox.authFailed = false
-                    Keys.onReturnPressed: {
-                        root.pendingPassword = text
-                        pam.start()
-                    }
-                    Keys.onEscapePressed: {
-                        text = ""
-                        pwBox.authFailed = false
-                    }
+                    Keys.onReturnPressed: pam.start()
+                    Keys.onEscapePressed: { text = ""; pwBox.authFailed = false }
                 }
             }
 

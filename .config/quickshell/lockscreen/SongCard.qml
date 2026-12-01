@@ -91,8 +91,18 @@ Rectangle {
                         ? "rgba(237,229,245,1)"
                         : `rgba(214,72,106,${al.toFixed(2)})`
                     const y = (height - H) / 2
+                    const r = Math.min(1.5, bw / 2, H / 2)
                     ctx.beginPath()
-                    ctx.roundRect(x, y, bw, H, 1.5)
+                    ctx.moveTo(x + r, y)
+                    ctx.lineTo(x + bw - r, y)
+                    ctx.arcTo(x + bw, y, x + bw, y + r, r)
+                    ctx.lineTo(x + bw, y + H - r)
+                    ctx.arcTo(x + bw, y + H, x + bw - r, y + H, r)
+                    ctx.lineTo(x + r, y + H)
+                    ctx.arcTo(x, y + H, x, y + H - r, r)
+                    ctx.lineTo(x, y + r)
+                    ctx.arcTo(x, y, x + r, y, r)
+                    ctx.closePath()
                     ctx.fill()
                 }
             }
