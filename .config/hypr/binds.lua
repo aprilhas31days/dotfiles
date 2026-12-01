@@ -4,7 +4,7 @@ hl.bind(mod .. " + Return",          hl.dsp.exec_cmd("kitty"))
 hl.bind(mod .. " + Q",               hl.dsp.window.close())
 hl.bind(mod .. " + F",               hl.dsp.window.fullscreen())
 hl.bind(mod .. " + space",           hl.dsp.exec_cmd("qs ipc call launcher toggle"))
-hl.bind(mod .. " + SHIFT + L",       hl.dsp.exec_cmd("hyprlock"))
+hl.bind(mod .. " + SHIFT + L",       hl.dsp.exec_cmd("qs ipc call lockscreen lock"))
 
 -- Workspaces
 for i = 1, 5 do
