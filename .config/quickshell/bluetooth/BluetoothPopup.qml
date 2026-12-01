@@ -179,6 +179,7 @@ PopupWindow {
         if (!on) {
             busyMac = ""; failMac = ""; btDiscovering = false
             scanOnProc.running = false; scanTimer.stop()
+            btDevices = []
         }
         actionProc.command = ["bluetoothctl", "power", on ? "on" : "off"]
         actionProc.running = true
