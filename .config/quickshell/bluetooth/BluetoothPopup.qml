@@ -1,5 +1,6 @@
 import Quickshell
 import Quickshell.Io
+import Quickshell.Hyprland
 import QtQuick
 import QtQuick.Layouts
 import "../lib" as Lib
@@ -51,11 +52,16 @@ PopupWindow {
             anchor.rect.y = pos.y
         }
     }
-    grabFocus: true
     implicitWidth:  320
     implicitHeight: card.implicitHeight + 2
     color:  "transparent"
     visible: visible_
+
+    HyprlandFocusGrab {
+        windows: [root]
+        active: visible_
+        onCleared: root.closePopup()
+    }
 
     onVisible_Changed: {
         if (visible_) {
@@ -431,13 +437,18 @@ PopupWindow {
             }
 
             // ── BT off ──────────────────────────────────────────
-            ColumnLayout {
+            Item {
                 visible: !root.btPowered
                 Layout.fillWidth: true; Layout.topMargin: 10; Layout.bottomMargin: 10
-                spacing: 4
-                Text { Layout.alignment: Qt.AlignHCenter; text: "󰂲"; color: Lib.Palette.muted; font { family: "JetBrainsMono Nerd Font"; pixelSize: 28 } }
-                Text { Layout.alignment: Qt.AlignHCenter; text: "Bluetooth is off"; color: Lib.Palette.secondary; font { family: Lib.Palette.font; pixelSize: 13 } }
-                Text { Layout.alignment: Qt.AlignHCenter; text: "Turn it on to connect devices"; color: Lib.Palette.muted; font { family: Lib.Palette.font; pixelSize: 12 } }
+                implicitHeight: btOffCol.implicitHeight
+                Column {
+                    id: btOffCol
+                    anchors.horizontalCenter: parent.horizontalCenter
+                    spacing: 4
+                    Text { anchors.horizontalCenter: parent.horizontalCenter; text: "󰂲"; color: Lib.Palette.muted; font { family: "JetBrainsMono Nerd Font"; pixelSize: 28 } }
+                    Text { anchors.horizontalCenter: parent.horizontalCenter; text: "Bluetooth is off"; color: Lib.Palette.secondary; font { family: Lib.Palette.font; pixelSize: 13 } }
+                    Text { anchors.horizontalCenter: parent.horizontalCenter; text: "Turn it on to connect devices"; color: Lib.Palette.muted; font { family: Lib.Palette.font; pixelSize: 12 } }
+                }
             }
 
             // ── No devices (BT on but nothing paired) ───────────
@@ -469,7 +480,7 @@ PopupWindow {
 
             // ── Connected section ────────────────────────────────
             Text {
-                visible: root.connectedDevs.length > 0
+                visible: root.btPowered && root.connectedDevs.length > 0
                 Layout.fillWidth: true; Layout.topMargin: 8; Layout.leftMargin: 4; Layout.bottomMargin: 2
                 text: "Connected"; color: Lib.Palette.muted; font { family: Lib.Palette.font; pixelSize: 12 }
             }
@@ -477,7 +488,7 @@ PopupWindow {
 
             // ── Paired section ───────────────────────────────────
             Text {
-                visible: root.pairedDevs.length > 0
+                visible: root.btPowered && root.pairedDevs.length > 0
                 Layout.fillWidth: true; Layout.topMargin: 6; Layout.leftMargin: 4; Layout.bottomMargin: 2
                 text: "Paired"; color: Lib.Palette.muted; font { family: Lib.Palette.font; pixelSize: 12 }
             }
