@@ -1,6 +1,7 @@
 import Quickshell
 import QtQuick
 import QtQuick.Layouts
+import "../bluetooth"
 import "../lib" as Lib
 
 PanelWindow {
@@ -11,6 +12,9 @@ PanelWindow {
     exclusionMode: ExclusionMode.Auto
     implicitHeight: 36
     color: "transparent"
+
+    // Bluetooth popup lives here (a PanelWindow must not be inside a Layout)
+    BluetoothPopup { id: btPopup }
 
     Item {
         anchors.fill: parent
@@ -27,9 +31,20 @@ PanelWindow {
             SongCapsule {}
         }
 
-        Island {
+        Rectangle {
             anchors { right: parent.right; rightMargin: 8; verticalCenter: parent.verticalCenter }
-            contentItem: RightIsland {}
+            implicitWidth:  rightIsland.implicitWidth + 24
+            implicitHeight: 34
+            radius:      Lib.Palette.radius
+            color:       Lib.Palette.void_
+            border.color: Lib.Palette.borderCalm
+            border.width: 1
+
+            RightIsland {
+                id: rightIsland
+                anchors.centerIn: parent
+                btPopup: btPopup
+            }
         }
     }
 }
