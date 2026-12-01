@@ -7,16 +7,15 @@ RowLayout {
     spacing: 6
 
     Repeater {
-        model: Hyprland.workspaces
+        model: [1, 2, 3, 4, 5]
 
         delegate: Rectangle {
-            required property var modelData
+            required property int modelData
 
-            readonly property bool active: modelData.id === Hyprland.focusedWorkspace?.id
+            readonly property bool active: Hyprland.focusedWorkspace?.id === modelData
             readonly property bool hasWindows: {
-                if (!Hyprland.toplevels) return false
-                for (let t of (Hyprland.toplevels.values ?? [])) {
-                    if (t.workspace?.id === modelData.id) return true
+                for (const t of (Hyprland.toplevels?.values ?? [])) {
+                    if (t.workspace?.id === modelData) return true
                 }
                 return false
             }

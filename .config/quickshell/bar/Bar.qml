@@ -12,32 +12,23 @@ PanelWindow {
     implicitHeight: 36
     color: "transparent"
 
-    RowLayout {
+    Item {
         anchors.fill: parent
-        anchors.leftMargin:  8
-        anchors.rightMargin: 8
-        spacing: 0
 
-        Island {
-            Layout.alignment: Qt.AlignVCenter
-            contentItem: WorkspaceDots {}
+        WorkspaceDots {
+            anchors { left: parent.left; leftMargin: 8; verticalCenter: parent.verticalCenter }
         }
 
-        Item { Layout.fillWidth: true }
-
         RowLayout {
-            Layout.alignment: Qt.AlignVCenter
+            anchors { horizontalCenter: parent.horizontalCenter; verticalCenter: parent.verticalCenter }
             spacing: 8
 
             Island { contentItem: Clock {} }
-
             SongCapsule {}
         }
 
-        Item { Layout.fillWidth: true }
-
         Island {
-            Layout.alignment: Qt.AlignVCenter
+            anchors { right: parent.right; rightMargin: 8; verticalCenter: parent.verticalCenter }
             contentItem: RightIsland {}
         }
     }
