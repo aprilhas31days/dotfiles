@@ -182,14 +182,15 @@ PopupWindow {
             if (!node) return "󰓃"
             const nm = (node.name ?? "").toLowerCase()
             if (nm.includes("bluez")) return "󰋋"
-            const desc = (node.description ?? "").toLowerCase()
-            if (desc.includes("hdmi") || desc.includes("display") || nm.includes("hdmi")) return "󰍹"
+            const nick = (node.nickname ?? node.description ?? "").toLowerCase()
+            if (nick.includes("hdmi") || nick.includes("display")) return "󰍹"
             return "󰓃"
         }
         readonly property string deviceHint: {
             if (!node) return ""
             if ((node.name ?? "").toLowerCase().includes("bluez")) return "Bluetooth"
-            if ((node.description ?? "").toLowerCase().includes("hdmi")) return "HDMI"
+            const nick = (node.nickname ?? node.description ?? "").toLowerCase()
+            if (nick.includes("hdmi") || nick.includes("display")) return "HDMI"
             return "Built-in"
         }
 
@@ -228,7 +229,7 @@ PopupWindow {
                     spacing: 1
                     Text {
                         Layout.fillWidth: true
-                        text:  sinkRowRoot.node?.description ?? sinkRowRoot.node?.name ?? "Unknown"
+                        text:  sinkRowRoot.node?.nickname ?? sinkRowRoot.node?.description ?? sinkRowRoot.node?.name ?? "Unknown"
                         color: sinkRowRoot.isActive ? Lib.Palette.bright : Lib.Palette.secondary
                         font { family: Lib.Palette.font; pixelSize: 13 }
                         elide: Text.ElideRight
@@ -318,7 +319,7 @@ PopupWindow {
                 delegate: SinkRow {
                     required property var modelData
                     width:   parent.width
-                    visible: modelData != null && modelData.isSink && !modelData.isStream
+                    visible: modelData != null && modelData.properties["media.class"] === "Audio/Sink"
                     height:  visible ? implicitHeight : 0
                     node:     modelData
                     isActive: modelData === Pipewire.defaultAudioSink
