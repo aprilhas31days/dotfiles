@@ -83,11 +83,13 @@ PopupWindow {
             if (audio.volume > 0 && muted) audio.muted = false
         }
 
-        Keys.onLeftPressed:  setVol(vol - 0.05)
-        Keys.onRightPressed: setVol(vol + 0.05)
-        Keys.onHomePressed:  setVol(0)
-        Keys.onEndPressed:   setVol(1.0)
-        Keys.onSpacePressed: { if (audio) audio.muted = !audio.muted }
+        Keys.onPressed: (event) => {
+            if (event.key === Qt.Key_Left)  { setVol(vol - 0.05); event.accepted = true }
+            else if (event.key === Qt.Key_Right) { setVol(vol + 0.05); event.accepted = true }
+            else if (event.key === Qt.Key_Home)  { setVol(0);          event.accepted = true }
+            else if (event.key === Qt.Key_End)   { setVol(1.0);        event.accepted = true }
+            else if (event.key === Qt.Key_Space && audio) { audio.muted = !audio.muted; event.accepted = true }
+        }
 
         Row {
             anchors { fill: parent; leftMargin: 4; rightMargin: 12 }
