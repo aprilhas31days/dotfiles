@@ -14,7 +14,7 @@ ShellRoot {
         model: Quickshell.screens
         delegate: Scope {
             required property var modelData
-            Bar { screen: modelData }
+            Bar { screen: modelData; osd: osd }
         }
     }
 

@@ -47,9 +47,11 @@ PanelWindow {
             spacing: 12
 
             Text {
-                text: root.kind === "brightness" ? "☀" : root.kind === "muted" ? "🔇" : "🔊"
+                text:  root.kind === "brightness" ? "󰃟"
+                     : root.kind === "muted"       ? "󰝟"
+                     : root.value < 50             ? "󰖀" : "󰕾"
                 color: root.kind === "muted" ? Lib.Palette.muted : Lib.Palette.crimson
-                font.pixelSize: 16
+                font { family: "JetBrainsMono Nerd Font"; pixelSize: 16 }
             }
 
             Rectangle {

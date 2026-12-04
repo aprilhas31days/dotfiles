@@ -2,19 +2,21 @@ import Quickshell
 import QtQuick
 import QtQuick.Layouts
 import "../bluetooth"
+import "../volume"
 import "../lib" as Lib
 
 PanelWindow {
     id: root
     required property var screen
+    property var osd: null
 
     anchors { top: true; left: true; right: true }
     exclusionMode: ExclusionMode.Auto
     implicitHeight: 36
     color: "transparent"
 
-    // Bluetooth popup lives here (a PanelWindow must not be inside a Layout)
     BluetoothPopup { id: btPopup }
+    VolumePopup    { id: volPopup; osd: root.osd }
 
     Item {
         anchors.fill: parent
@@ -43,7 +45,8 @@ PanelWindow {
             RightIsland {
                 id: rightIsland
                 anchors.centerIn: parent
-                btPopup: btPopup
+                btPopup:  btPopup
+                volPopup: volPopup
             }
         }
     }
