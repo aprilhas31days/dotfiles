@@ -1,5 +1,6 @@
 import Quickshell
 import Quickshell.Hyprland
+import Quickshell.Io
 import Quickshell.Services.Pipewire
 import QtQuick
 import QtQuick.Layouts
@@ -56,6 +57,22 @@ PopupWindow {
         windows: [root]
         active: visible_
         onCleared: root.closePopup()
+    }
+
+    // Bind default sink/source so volume writes go through (nodes are discovered
+    // but not proxied until tracked — without this all writes fail with "unbound").
+    PwObjectTracker {
+        objects: {
+            const list = []
+            if (Pipewire.defaultAudioSink)   list.push(Pipewire.defaultAudioSink)
+            if (Pipewire.defaultAudioSource) list.push(Pipewire.defaultAudioSource)
+            return list
+        }
+    }
+
+    Process {
+        id: pavucontrol
+        command: ["pavucontrol"]
     }
 
     onVisible_Changed: {
@@ -285,6 +302,12 @@ PopupWindow {
                     color: settHov.hovered ? Qt.rgba(0.839, 0.282, 0.416, 0.08) : "transparent"
                     anchors { right: parent.right; rightMargin: 8; verticalCenter: parent.verticalCenter }
                     HoverHandler { id: settHov }
+                    TapHandler {
+                        onTapped: {
+                            root.closePopup()
+                            pavucontrol.running = true
+                        }
+                    }
                     Text {
                         anchors.centerIn: parent
                         text:  "󰒓"
@@ -292,6 +315,7 @@ PopupWindow {
                         font { family: "JetBrainsMono Nerd Font"; pixelSize: 16 }
                     }
                 }
+
             }
 
             // Output label
